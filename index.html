@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RUN FOR ECON · Leaderboard</title>
 <meta name="description" content="กระดานอันดับและเช็กระยะสะสมของโครงการวิ่งแลก ECON (RUN FOR ECON) สโมสรนิสิตคณะเศรษฐศาสตร์ มหาวิทยาลัยเกษตรศาสตร์">
-<meta name="theme-color" content="#FF8201">
+<meta name="theme-color" content="#FF8201" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#4A1D09" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://econrun.smoeconku.com/">
 <meta property="og:title" content="RUN FOR ECON · Leaderboard">
@@ -24,6 +25,7 @@
   --serif:"Instrument Serif",Georgia,serif;
   --shadow:0 1px 2px rgb(60 25 10 / .05),0 20px 44px -24px rgb(60 25 10 / .30);
   --glass:rgb(238 231 225 / .62); --glass-hi:rgb(255 255 255 / .75); --seg-on:#ffffff;
+  --band:radial-gradient(120% 160% at 50% 130%,#EE8A5E 0%,#FF8201 36%,#B23E15 74%,#7E2C0E 100%); --band-tree:.07;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -33,6 +35,7 @@
   --gold:#e3b53a; --silver:#b4aca6; --bronze:#cf8f5f;
   --shadow:0 1px 0 rgb(255 255 255 / .03),0 18px 40px -26px rgb(0 0 0 / .8);
   --glass:rgb(42 35 31 / .62); --glass-hi:rgb(255 255 255 / .10); --seg-on:#463C36;
+  --band:radial-gradient(120% 160% at 50% 130%,#9A4A1E 0%,#7A3410 34%,#4A1D09 72%,#2A1208 100%); --band-tree:.045;
   color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:#14100E; --surface:#1F1A17; --fg:#F3EEEA; --muted:#A89E97; --line:#342C27; --fill:#2A231F;
@@ -41,13 +44,14 @@
   --gold:#e3b53a; --silver:#b4aca6; --bronze:#cf8f5f;
   --shadow:0 1px 0 rgb(255 255 255 / .03),0 18px 40px -26px rgb(0 0 0 / .8);
   --glass:rgb(42 35 31 / .62); --glass-hi:rgb(255 255 255 / .10); --seg-on:#463C36;
+  --band:radial-gradient(120% 160% at 50% 130%,#9A4A1E 0%,#7A3410 34%,#4A1D09 72%,#2A1208 100%); --band-tree:.045;
   color-scheme:dark;}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5;margin:0;-webkit-font-smoothing:antialiased}
 .wrap{max-width:620px;margin:0 auto;padding-inline:16px;padding-block:24px 20px;display:flex;flex-direction:column;gap:24px}
 .band{position:relative;overflow:hidden;color:#fff;text-align:center;
-  background:radial-gradient(120% 160% at 50% 130%,#EE8A5E 0%,#FF8201 36%,#B23E15 74%,#7E2C0E 100%)}
-.band::before{content:"";position:absolute;inset:0;pointer-events:none;background-size:84px 60px;
+  background:var(--band)}
+.band::before{content:"";position:absolute;inset:0;pointer-events:none;background-size:84px 60px;opacity:calc(var(--band-tree) / .07);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='100' viewBox='0 0 405 290'%3E%3Cpath fill='%23ffffff' fill-opacity='.07' d='M0 220 125 7l80 145L285 2l120 218z'/%3E%3C/svg%3E")}
 .band-in{position:relative;max-width:620px;margin:0 auto;padding:26px 16px 28px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .home{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:5px;font:600 12px var(--display);letter-spacing:.02em;color:#fff;text-decoration:none;
@@ -58,6 +62,13 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px
 :root[data-theme="dark"] .theme .sun{display:block} :root[data-theme="dark"] .theme .moon{display:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .theme .sun{display:block} :root:not([data-theme="light"]) .theme .moon{display:none}}
 .home:hover{opacity:1;background:rgb(255 255 255 / .24)}
+.lang{left:auto;right:50px;height:30px;padding:0 10px;border:0;cursor:pointer;font:700 12px var(--display);letter-spacing:.06em}
+.sub{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px}
+.refresh{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:999px;background:rgb(255 255 255 / .16);color:#fff;font:600 12.5px var(--display);padding:4px 11px 4px 9px;cursor:pointer}
+.refresh:hover{background:rgb(255 255 255 / .26)} .refresh:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.refresh:disabled{opacity:.7;cursor:default} .refresh.spin svg{animation:rfespin .8s linear infinite}
+@keyframes rfespin{to{transform:rotate(360deg)}}
+.melinks{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;margin-top:4px}
 .home:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .credit a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
 .credit a:hover{color:var(--accent-text);border-color:currentColor}
@@ -230,7 +241,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
 .col-h{display:none}
 @media (min-width:1000px){
   .band-in{max-width:1120px;padding:34px 24px 38px}
-  .home{left:24px;top:18px} .theme{left:auto;right:24px}
+  .home{left:24px;top:18px} .theme{left:auto;right:24px} .lang{left:auto;right:64px}
   h1{font-size:56px}
   .wrap{max-width:1120px;padding-inline:24px;padding-block:36px 48px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:32px;row-gap:24px;align-items:start}
   .demo{grid-column:1/-1}
@@ -250,71 +261,72 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
 
 <header class="band">
   <div class="band-in">
-    <a class="home" href="https://smoeconku.com/" target="_blank" rel="noopener" aria-label="ไปเว็บไซต์สโมสรนิสิต smoeconku.com"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>smoeconku.com</a>
-    <button type="button" class="home theme" id="theme" aria-label="สลับโหมดมืด / สว่าง"><svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <a class="home" href="https://smoeconku.com/" target="_blank" rel="noopener" aria-label="ไปเว็บไซต์สโมสรนิสิต smoeconku.com" data-i18n-aria="aHome"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>smoeconku.com</a>
+    <button type="button" class="home lang" id="lang" aria-label="Switch to English" lang="en">EN</button>
+    <button type="button" class="home theme" id="theme" aria-label="สลับโหมดมืด / สว่าง" data-i18n-aria="aTheme"><svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <svg class="mark" viewBox="-10 -10 425 310" aria-hidden="true"><path d="M0 220 125 7l80 145L285 2l120 218z"/><path d="M93 212h52v75H93zM255 212h52v75h-52z"/></svg>
     <span class="eyebrow">SMO ECON KU · Leaderboard</span>
     <h1>Run for <em>Econ.</em></h1>
-    <p class="sub" id="updated">กำลังโหลด…</p>
+    <p class="sub"><span id="updated">กำลังโหลด…</span><button type="button" class="refresh" id="refresh" aria-label="โหลดข้อมูลใหม่" data-i18n-aria="aRefresh"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span data-i18n="refresh">รีเฟรช</span></button></p>
     <nav class="actions">
-      <a class="pri" href="https://forms.gle/YCZocsWPh7dhY4UA9" target="_blank" rel="noopener">ส่งผลวิ่ง <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="sec" href="https://forms.gle/eQRMnrabfb5fSWYo8" target="_blank" rel="noopener">ลงทะเบียน</a>
+      <a class="pri" href="https://forms.gle/YCZocsWPh7dhY4UA9" target="_blank" rel="noopener"><span data-i18n="submit">ส่งผลวิ่ง</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="sec" href="https://forms.gle/eQRMnrabfb5fSWYo8" target="_blank" rel="noopener" data-i18n="register">ลงทะเบียน</a>
     </nav>
   </div>
 </header>
 
 <div class="wrap">
-  <p class="demo" id="demo" hidden>ข้อมูลตัวอย่าง · ลองใส่โค้ด 7 และเลข 1234</p>
+  <p class="demo" id="demo" data-i18n="demo" hidden>ข้อมูลตัวอย่าง · ลองใส่โค้ด 7 และเลข 1234</p>
 
   <div class="seg" role="tablist">
-    <button id="tab-board" role="tab" aria-selected="true">อันดับ</button>
-    <button id="tab-me" role="tab" aria-selected="false">ระยะของฉัน</button>
+    <button id="tab-board" role="tab" aria-selected="true" data-i18n="tabBoard">อันดับ</button>
+    <button id="tab-me" role="tab" aria-selected="false" data-i18n="tabMe">ระยะของฉัน</button>
   </div>
 
   <!-- Layer 1 -->
   <section class="view" id="v-board">
-    <h2 class="col-h">อันดับ</h2>
+    <h2 class="col-h" data-i18n="tabBoard">อันดับ</h2>
     <div class="podium" id="podium"></div>
     <details class="legend">
-      <summary>Badge ได้มาอย่างไร</summary>
+      <summary data-i18n="legend">Badge ได้มาอย่างไร</summary>
       <ul>
-        <li><span class="pill hot">มาแรงสัปดาห์นี้</span>ระยะรวม 7 วันล่าสุด ติด 5 อันดับแรก</li>
-        <li><span class="pill">10K Runner</span>วิ่งครั้งเดียว 10 กม. ขึ้นไป</li>
-        <li><span class="pill">Half Marathon</span>วิ่งครั้งเดียว 21.1 กม. ขึ้นไป</li>
-        <li><span class="pill">Consistent</span>มีผลทุกสัปดาห์ ติดกัน 3 สัปดาห์ขึ้นไป</li>
-        <li><span class="pill">20 Runs Club</span>มีผลที่ผ่านการตรวจครบ 20 ครั้ง</li>
-        <li><span class="pill">Speedster</span>pace 5:00 นาที/กม. หรือเร็วกว่า ในการวิ่ง 5 กม. ขึ้นไป</li>
+        <li data-i18n="lg0"><span class="pill hot">มาแรงสัปดาห์นี้</span>ระยะรวม 7 วันล่าสุด ติด 5 อันดับแรก</li>
+        <li data-i18n="lg1"><span class="pill">10K Runner</span>วิ่งครั้งเดียว 10 กม. ขึ้นไป</li>
+        <li data-i18n="lg2"><span class="pill">Half Marathon</span>วิ่งครั้งเดียว 21.1 กม. ขึ้นไป</li>
+        <li data-i18n="lg3"><span class="pill">Consistent</span>มีผลทุกสัปดาห์ ติดกัน 3 สัปดาห์ขึ้นไป</li>
+        <li data-i18n="lg4"><span class="pill">20 Runs Club</span>มีผลที่ผ่านการตรวจครบ 20 ครั้ง</li>
+        <li data-i18n="lg5"><span class="pill">Speedster</span>pace 5:00 นาที/กม. หรือเร็วกว่า ในการวิ่ง 5 กม. ขึ้นไป</li>
       </ul>
     </details>
     <div>
       <label class="field board-q">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="ค้นหาชื่อเล่นในตารางอันดับ" aria-label="ค้นหาชื่อในตารางอันดับ" autocomplete="off" enterkeyhint="search">
+        <input id="q" type="search" placeholder="ค้นหาชื่อเล่นในตารางอันดับ" aria-label="ค้นหาชื่อในตารางอันดับ" data-i18n-ph="qPh" data-i18n-aria="qPh" autocomplete="off" enterkeyhint="search">
       </label>
-      <p class="group-h"><span>อันดับทั้งหมด</span><span id="ppl"></span></p>
-      <ol class="list" id="board"><li class="empty">กำลังโหลด…</li></ol>
+      <p class="group-h"><span data-i18n="allRanks">อันดับทั้งหมด</span><span id="ppl"></span></p>
+      <ol class="list" id="board"><li class="empty" data-i18n="loading">กำลังโหลด…</li></ol>
     </div>
   </section>
 
   <!-- Layer 2 -->
   <section class="view" id="v-me" hidden>
-    <h2 class="col-h">ระยะของฉัน</h2>
+    <h2 class="col-h" data-i18n="tabMe">ระยะของฉัน</h2>
     <form class="search" id="find" autocomplete="off">
       <label class="field wide">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <span class="prefix" aria-hidden="true">RFE-</span><input id="code" placeholder="เลขโค้ด เช่น 0012" aria-label="เลขโค้ดลงทะเบียน (ต่อจาก RFE-)" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
+        <span class="prefix" aria-hidden="true">RFE-</span><input id="code" placeholder="เลขโค้ด เช่น 0012" aria-label="เลขโค้ดลงทะเบียน (ต่อจาก RFE-)" data-i18n-ph="codePh" data-i18n-aria="codeAria" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
       </label>
       <label class="field">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        <input id="pin" class="pin" placeholder="เลข 4 ตัวท้ายเบอร์โทร" aria-label="เลข 4 ตัวท้ายเบอร์โทรที่ใช้ลงทะเบียน" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
+        <input id="pin" class="pin" placeholder="เลข 4 ตัวท้ายเบอร์โทร" aria-label="เลข 4 ตัวท้ายเบอร์โทรที่ใช้ลงทะเบียน" data-i18n-ph="pinPh" data-i18n-aria="pinAria" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
       </label>
-      <button type="submit">ดูผล</button>
+      <button type="submit" data-i18n="view">ดูผล</button>
     </form>
-    <label class="remember"><input type="checkbox" id="remember"> จำฉันไว้ในเครื่องนี้ ครั้งหน้าไม่ต้องกรอกใหม่</label>
+    <label class="remember"><input type="checkbox" id="remember"> <span data-i18n="remember">จำฉันไว้ในเครื่องนี้ ครั้งหน้าไม่ต้องกรอกใหม่</span></label>
     <ul class="intro" id="mehint">
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><b>โค้ดอยู่ในอีเมลลงทะเบียน</b> พิมพ์แค่ตัวเลขหลัง RFE- และเลข 4 ตัวท้ายเบอร์โทรที่ใช้ลงทะเบียน</span></li>
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>ดูระยะสะสม อันดับ และผลที่ส่งแล้วว่า<b>ผ่าน รอตรวจ หรือไม่ผ่าน</b></span></li>
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span>เช็กว่าถึงระดับไหนแล้ว และมี<b>ของรางวัลรอแลก</b>หรือยัง</span></li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="in0"><b>โค้ดอยู่ในอีเมลลงทะเบียน</b> พิมพ์แค่ตัวเลขหลัง RFE- และเลข 4 ตัวท้ายเบอร์โทรที่ใช้ลงทะเบียน</span></li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="in1">ดูระยะสะสม อันดับ และผลที่ส่งแล้วว่า<b>ผ่าน รอตรวจ หรือไม่ผ่าน</b></span></li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span data-i18n="in2">เช็กว่าถึงระดับไหนแล้ว และมี<b>ของรางวัลรอแลก</b>หรือยัง</span></li>
     </ul>
     <p class="err" id="meerr" hidden></p>
     <div class="me" id="me" hidden></div>
@@ -324,8 +336,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
 
 <script>
 (function(){
-  const TIERS_DEMO=[{km:10,name:'Starter',reward:'สติกเกอร์ / พวงกุญแจ'},{km:30,name:'Runner',reward:'ผ้าบัฟ / ขวดน้ำ'},{km:60,name:'Econ Pacer',reward:'เสื้อโครงการ'},{km:100,name:'Finisher',reward:'เหรียญ + ใบประกาศ'}];
-  // ข้อมูลมาจาก Apps Script (Web App /exec) ซึ่งอ่านจาก Google Sheet · เปิดด้วย ?demo=1 เพื่อดูข้อมูลตัวอย่าง
+  // ข้อมูลมาจาก Apps Script (Web App /exec) ซึ่งอ่านจาก Google Sheet · เปิดด้วย ?demo=1 เพื่อดูข้อมูลตัวอย่าง · ?lang=en เปิดเป็นภาษาอังกฤษ
   const API='https://script.google.com/macros/s/AKfycbySgrZatjsC3m5W5wICjm2YY9FU4qSttycY7QzmuXXW01U4ZCXjZnWAElMhZntfNZZq2w/exec';
   const gas=!!(window.google&&google.script&&google.script.run);
   const live=!/[?&]demo=1/.test(location.search);
@@ -333,10 +344,77 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
   const call=(fn,arg)=>gas
     ?new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](arg))
     :fn==='getLeaderboard'
-      ?fetch(API+'?api=board').then(json)
+      ?fetch(API+'?api=board&t='+Date.now()).then(json)
       :fetch(API,{method:'POST',body:JSON.stringify({action:fn,...arg})}).then(json);
 
-  // ข้อมูลตัวอย่าง ใช้เฉพาะตอนเปิดนอก Apps Script
+  // ===== ภาษา TH / EN =====
+  // ข้อความภาษาไทยของส่วนคงที่อ่านจากหน้าเว็บเอง แก้ภาษาไทยที่ HTML ด้านบน แก้ภาษาอังกฤษที่ EN ด้านล่าง
+  const EN={
+    aHome:'Go to the Student Union website smoeconku.com', aTheme:'Switch dark / light mode', aRefresh:'Reload data',
+    refresh:'Refresh', submit:'Submit a run', register:'Register',
+    demo:'Sample data · try code 7 and PIN 1234',
+    tabBoard:'Rankings', tabMe:'My distance', legend:'How to earn badges',
+    lg0:'<span class="pill hot">Hot this week</span>Top 5 total distance in the last 7 days',
+    lg1:'<span class="pill">10K Runner</span>10 km or more in a single run',
+    lg2:'<span class="pill">Half Marathon</span>21.1 km or more in a single run',
+    lg3:'<span class="pill">Consistent</span>A result every week for 3 weeks in a row',
+    lg4:'<span class="pill">20 Runs Club</span>20 approved runs',
+    lg5:'<span class="pill">Speedster</span>Pace of 5:00 min/km or faster on a run of 5 km or more',
+    qPh:'Search a nickname in the rankings', allRanks:'All rankings', loading:'Loading…',
+    codePh:'Code number, e.g. 0012', codeAria:'Registration code number (after RFE-)',
+    pinPh:'Last 4 digits of phone', pinAria:'Last 4 digits of the phone number you registered with',
+    view:'View', remember:'Remember me on this device',
+    in0:'<b>Your code is in your registration email.</b> Type only the number after RFE- and the last 4 digits of the phone number you registered with',
+    in1:'See your total distance, rank, and whether each run <b>passed, is pending, or was rejected</b>',
+    in2:'Check which tier you have reached and whether a <b>reward is waiting</b> for you',
+  };
+  const TH={}; // เก็บข้อความไทยเดิมจาก HTML ตอนโหลด
+  const T={
+    th:{updated:'อัปเดต',counted:'นับเฉพาะผลที่ผ่านการตรวจ',loadFail:'โหลดข้อมูลไม่สำเร็จ',boardFail:'โหลดอันดับไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง',retry:'ลองอีกครั้ง',
+      people:n=>`${n} คน`,found:n=>`พบ ${n} คน`,km:'กิโลเมตร',kmS:'กม.',noName:q=>`ไม่พบชื่อ “${q}” ในตารางอันดับ`,only3:'ยังมีผู้เข้าร่วมแค่ 3 อันดับแรก',
+      empty:'<b>ยังไม่มีใครขึ้นกระดาน</b>ส่งผลวิ่งครั้งแรก แล้วรอทีมตรวจผลไม่นาน ชื่อคุณจะขึ้นที่นี่',submit:'ส่งผลวิ่ง',
+      allBadges:'Badge ทั้งหมด',seeBadges:'ดู badge ทั้งหมด',hot:'มาแรงสัปดาห์นี้',hotS:'มาแรง',got:'ได้แล้ว',anon:'ไม่ประสงค์ออกนาม',
+      how:{hot:'ติด Top 5 ระยะ 7 วัน','10k':'ครั้งเดียว 10 กม.',half:'ครั้งเดียว 21.1 กม.',consistent:'ทุกสัปดาห์ 3 สัปดาห์',club:'ผ่าน 20 ครั้ง',speed:'pace ≤ 5:00 ที่ 5 กม.+'},
+      clear:'ดูโค้ดอื่น',forget:'ไม่ใช่ฉัน / ลืมฉันในเครื่องนี้',of:(a,b)=>`ระยะ ${a} จาก ${b} กม.`,
+      next:(d,n)=>`อีก <b>${d} กม.</b> ถึง ${n}`,allDone:'<b>ครบทุกระดับแล้ว</b>',rank:'อันดับ',passed:'ครั้งที่ผ่าน',waiting:'รางวัลรอแลก',
+      myBadges:'Badge ของฉัน',rewards:'ของรางวัล',soldout:'หมดแล้ว',left:(a,b)=>`เหลือ ${a} / ${b}`,redeemed:'แลกแล้ว ✓',out:'ของหมด',can:'แลกได้',more:d=>`อีก ${d} กม.`,
+      redeem:(n,c)=>`<b>มีรางวัลรอแลก ${n} ชิ้น</b> แสดงโค้ด ${c} พร้อมบัตรนิสิตหรือบัตรบุคลากรที่จุดแลกของรางวัล`,limited:'ของมีจำนวนจำกัด มาแลกก่อนได้ก่อน',
+      runs:'ผลที่ส่งแล้ว',min:'นาที',redo:'ส่งผลใหม่',st:{ok:'ผ่าน',no:'ไม่ผ่าน',wait:'รอตรวจ'},noRuns:'ยังไม่มีผลที่ส่งเข้ามา',
+      errCode:'กรอกเลขโค้ดหลัง RFE- เช่น 0012 หรือ 12',errPin:'กรอกเลข 4 ตัวท้ายของเบอร์โทรที่ใช้ลงทะเบียน',
+      locked:'ใส่ผิดหลายครั้งเกินไป ลองใหม่อีกครั้งใน 15 นาที',wrong:'โค้ดหรือเลขท้ายเบอร์โทรไม่ถูกต้อง ตรวจสอบกับอีเมลลงทะเบียนอีกครั้ง',meFail:'โหลดไม่สำเร็จ ลองใหม่อีกครั้ง',
+      tba:'รอประกาศ',langBtn:'EN',langAria:'Switch to English',locale:'th-TH'},
+    en:{updated:'Updated',counted:'approved runs only',loadFail:'Couldn’t load data',boardFail:'Couldn’t load the rankings. Check your internet and try again.',retry:'Try again',
+      people:n=>`${n} ${n===1?'person':'people'}`,found:n=>`${n} found`,km:'kilometres',kmS:'km',noName:q=>`No one named “${q}” in the rankings`,only3:'Only the top 3 so far',
+      empty:'<b>No one on the board yet</b>Submit your first run and your name will appear here once the team approves it',submit:'Submit a run',
+      allBadges:'All badges',seeBadges:'See all badges',hot:'Hot this week',hotS:'Hot',got:'Earned',anon:'Anonymous',
+      how:{hot:'Top 5 over 7 days','10k':'10 km in one run',half:'21.1 km in one run',consistent:'Every week for 3 weeks',club:'20 approved runs',speed:'Pace ≤ 5:00 at 5 km+'},
+      clear:'Look up another code',forget:'Not me / forget me on this device',of:(a,b)=>`${a} of ${b} km`,
+      next:(d,n)=>`<b>${d} km</b> to ${n}`,allDone:'<b>All tiers complete</b>',rank:'Rank',passed:'Approved runs',waiting:'Rewards to claim',
+      myBadges:'My badges',rewards:'Rewards',soldout:'Sold out',left:(a,b)=>`${a} / ${b} left`,redeemed:'Claimed ✓',out:'Sold out',can:'Ready to claim',more:d=>`${d} km to go`,
+      redeem:(n,c)=>`<b>${n} reward${n>1?'s':''} waiting.</b> Show code ${c} with your student or staff ID at the reward desk`,limited:'Limited stock, first come first served',
+      runs:'Submitted runs',min:'min',redo:'Resubmit',st:{ok:'Approved',no:'Rejected',wait:'Pending'},noRuns:'No runs submitted yet',
+      errCode:'Enter the number after RFE-, e.g. 0012 or 12',errPin:'Enter the last 4 digits of the phone number you registered with',
+      locked:'Too many wrong attempts. Try again in 15 minutes.',wrong:'Code or phone digits are incorrect. Check your registration email.',meFail:'Couldn’t load. Please try again.',
+      tba:'TBA',langBtn:'TH',langAria:'เปลี่ยนเป็นภาษาไทย',locale:'en-GB'}
+  };
+  const root=document.documentElement;
+  let lang='th';
+  try{const q=location.search.match(/[?&]lang=(th|en)/); lang=q?q[1]:(localStorage.getItem('rfe-lang')==='en'?'en':'th');}catch(_){}
+  const L=()=>T[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{TH[el.dataset.i18n]=el.innerHTML;});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{TH['ph:'+el.dataset.i18nPh]=el.placeholder;});
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{TH['aria:'+el.dataset.i18nAria]=el.getAttribute('aria-label');});
+  function applyStatic(){
+    const en=lang==='en';
+    root.lang=lang;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; el.innerHTML=en&&EN[k]?EN[k]:TH[k];});
+    document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const k=el.dataset.i18nPh; el.placeholder=en&&EN[k]?EN[k]:TH['ph:'+k];});
+    document.querySelectorAll('[data-i18n-aria]').forEach(el=>{const k=el.dataset.i18nAria; el.setAttribute('aria-label',en&&EN[k]?EN[k]:TH['aria:'+k]);});
+    const b=$('lang'); b.textContent=L().langBtn; b.setAttribute('aria-label',L().langAria); b.lang=en?'th':'en';
+  }
+
+  const TIERS_DEMO=[{km:10,name:'Starter',reward:'สติกเกอร์ / พวงกุญแจ'},{km:30,name:'Runner',reward:'ผ้าบัฟ / ขวดน้ำ'},{km:60,name:'Econ Pacer',reward:'เสื้อโครงการ'},{km:100,name:'Finisher',reward:'เหรียญ + ใบประกาศ'}];
+  // ข้อมูลตัวอย่าง ใช้เฉพาะตอนเปิดด้วย ?demo=1
   const DEMO=(()=>{
     const names=['ต้นกล้า','มายด์','ภูมิ','แพรว','อ.วีระ','บอส','ฝน','พี่นิด','กาย','ปลื้ม','อ.สุดา','ไอซ์','ข้าวหอม','พี่โอ๋','ซัน','ออม','นนท์','ใบเตย'];
     const kms=[118.4,96.2,88,72.5,64.1,61,55.3,48.2,41,37.5,33.3,28.9,22.4,18,12.6,9.8,5.2,3];
@@ -359,7 +437,6 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
   const $=id=>document.getElementById(id);
   const RUN_FORM='https://forms.gle/YCZocsWPh7dhY4UA9';
   // โหมดมืด/สว่าง: ค่าเริ่มต้นตามเครื่อง กดปุ่มเพื่อสลับ และจำไว้ในเครื่องนั้น
-  const root=document.documentElement;
   try{const t=localStorage.getItem('rfe-theme'); if(t==='dark'||t==='light') root.dataset.theme=t;}catch(_){}
   $('theme').addEventListener('click',()=>{
     const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
@@ -369,30 +446,32 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
   if(!live) $('demo').hidden=false;
 
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const BADGE={hot:'<span class="pill hot">มาแรงสัปดาห์นี้</span>','10k':'<span class="pill">10K Runner</span>',half:'<span class="pill">Half Marathon</span>',
-    consistent:'<span class="pill">Consistent</span>',club:'<span class="pill">20 Runs Club</span>',speed:'<span class="pill">Speedster</span>'};
+  const BNAME={'10k':'10K Runner',half:'Half Marathon',consistent:'Consistent',club:'20 Runs Club',speed:'Speedster'};
+  const pill=k=>k==='hot'?`<span class="pill hot">${L().hot}</span>`:BNAME[k]?`<span class="pill">${BNAME[k]}</span>`:'';
   // แสดงในหน้าอันดับแค่ badge ที่หายากที่สุด 1 อัน + จำนวนที่เหลือ
   const PRIORITY=['hot','half','club','consistent','speed','10k'];
+  const sortB=b=>[...b].sort((x,y)=>PRIORITY.indexOf(x)-PRIORITY.indexOf(y));
   const badges=(b,short)=>{
     if(!b||!b.length) return '';
-    const top=[...b].sort((x,y)=>PRIORITY.indexOf(x)-PRIORITY.indexOf(y))[0];
-    const first=short&&top==='hot'?'<span class="pill hot">มาแรง</span>':(BADGE[top]||'');
-    const all=[...b].sort((x,y)=>PRIORITY.indexOf(x)-PRIORITY.indexOf(y)).join(',');
-    return `<span class="badges">${first}${b.length>1?`<button type="button" class="pill more" data-b="${all}" aria-expanded="false" aria-label="ดู badge ทั้งหมด">+${b.length-1}</button>`:''}</span>`;
+    const s=sortB(b), top=s[0];
+    const first=short&&top==='hot'?`<span class="pill hot">${L().hotS}</span>`:pill(top);
+    return `<span class="badges">${first}${b.length>1?`<button type="button" class="pill more" data-b="${s.join(',')}" aria-expanded="false" aria-label="${L().seeBadges}">+${b.length-1}</button>`:''}</span>`;
   };
-  const ALL=[['hot','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>','มาแรงสัปดาห์นี้','ติด Top 5 ระยะ 7 วัน'],['10k','10K','10K Runner','ครั้งเดียว 10 กม.'],['half','21K','Half Marathon','ครั้งเดียว 21.1 กม.'],
-    ['consistent','3W','Consistent','ทุกสัปดาห์ 3 สัปดาห์'],['club','20','20 Runs Club','ผ่าน 20 ครั้ง'],['speed','5:00','Speedster','pace ≤ 5:00 ที่ 5 กม.+']];
-  const collection=b=>`<div class="bgrid">${ALL.map(([k,ic,name,how])=>{
+  const ALL=[['hot','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>'],['10k','10K'],['half','21K'],
+    ['consistent','3W'],['club','20'],['speed','5:00']];
+  const collection=b=>`<div class="bgrid">${ALL.map(([k,ic])=>{
     const on=(b||[]).includes(k)||(k==='10k'&&(b||[]).includes('half'));
-    return `<div class="bcell ${on?'':'off'} ${k==='hot'&&on?'hot':''}"><div class="bicon">${ic}</div><b>${name}</b><span>${on?'ได้แล้ว':how}</span></div>`;}).join('')}</div>`;
+    return `<div class="bcell ${on?'':'off'} ${k==='hot'&&on?'hot':''}"><div class="bicon">${ic}</div><b>${k==='hot'?L().hot:BNAME[k]}</b><span>${on?L().got:L().how[k]}</span></div>`;}).join('')}</div>`;
   // ตาราง: badge แบบไอคอนเล็ก (กดดูชื่อเต็ม)
   const MINI={hot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>','10k':'10',half:'21',consistent:'3W',club:'20',
     speed:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'};
-  const mini=b=>{if(!b||!b.length) return '';const s=[...b].sort((x,y)=>PRIORITY.indexOf(x)-PRIORITY.indexOf(y));
-    return `<button type="button" class="bmini" data-b="${s.join(',')}" aria-expanded="false" aria-label="ดู badge ทั้งหมด ${s.length} อัน">${s.map(k=>`<span class="${k==='hot'?'hot':''}">${MINI[k]||''}</span>`).join('')}</button>`;};
-  const fmt=n=>Number(n||0).toLocaleString('th-TH',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const mini=b=>{if(!b||!b.length) return '';const s=sortB(b);
+    return `<button type="button" class="bmini" data-b="${s.join(',')}" aria-expanded="false" aria-label="${L().seeBadges} (${s.length})">${s.map(k=>`<span class="${k==='hot'?'hot':''}">${MINI[k]||''}</span>`).join('')}</button>`;};
+  const fmt=n=>Number(n||0).toLocaleString(L().locale,{minimumFractionDigits:1,maximumFractionDigits:1});
   const norm=v=>{const m=String(v||'').trim().toUpperCase().match(/^(?:RFE-?)?(\d{1,4})$/);return m?'RFE-'+m[1].padStart(4,'0'):'';};
-  const thDate=s=>{const d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString('th-TH',{day:'numeric',month:'short'});};
+  const day=s=>{const d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString(L().locale,{day:'numeric',month:'short'});};
+  const nm=n=>lang==='en'&&n==='ไม่ประสงค์ออกนาม'?L().anon:n;
+  const rw=r=>lang==='en'&&String(r).trim()==='รอประกาศ'?L().tba:r;
 
   // popup รายการ badge เมื่อกด +N, กดที่อื่นแล้วปิด
   const pop=document.createElement('div'); pop.className='pop'; pop.hidden=true; pop.setAttribute('role','dialog'); document.body.appendChild(pop);
@@ -404,7 +483,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
       e.stopPropagation();
       if(popFor===btn){closePop();return;}
       closePop();
-      pop.innerHTML='<div class="ph">Badge ทั้งหมด</div>'+btn.dataset.b.split(',').map(k=>BADGE[k]||'').join('');
+      pop.innerHTML=`<div class="ph">${L().allBadges}</div>`+btn.dataset.b.split(',').map(pill).join('');
       pop.hidden=false; popFor=btn; btn.setAttribute('aria-expanded','true');
       const r=btn.getBoundingClientRect(), w=pop.offsetWidth, h=pop.offsetHeight;
       let left=r.left+window.scrollX; left=Math.min(left,window.scrollX+document.documentElement.clientWidth-w-12); left=Math.max(left,window.scrollX+12);
@@ -427,118 +506,171 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
   }
   $('tab-board').onclick=()=>show('board'); $('tab-me').onclick=()=>show('me');
 
-  // Layer 1: อันดับรวม
-  api.board().then(d=>{
-    $('updated').textContent='อัปเดต '+new Date(d.updated).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · นับเฉพาะผลที่ผ่านการตรวจ';
-    $('ppl').textContent=`${d.board.length} คน`;
-    let rank=0,prev=null;
-    const ranked=d.board.map((p,i)=>{if(p.km!==prev){rank=i+1;prev=p.km;}return {...p,r:rank};});
+  // ===== Layer 1: อันดับรวม =====
+  let boardData=null, ranked=[], boardErr=false;
+  function drawHead(){
+    if(boardErr){$('updated').textContent=L().loadFail;return;}
+    if(!boardData) return;
+    $('updated').textContent=L().updated+' '+new Date(boardData.updated).toLocaleString(L().locale,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+L().counted;
+  }
+  function drawBoard(){
+    drawHead();
+    if(boardErr){$('podium').innerHTML='';$('ppl').textContent='';
+      $('board').innerHTML=`<li class="empty">${L().boardFail}<br><button type="button" class="retry" id="retry">${L().retry}</button></li>`;
+      $('retry').onclick=()=>refresh();return;}
+    if(!boardData) return;
     const pod=ranked.slice(0,3);
-    const card=(p,cls)=>p?`<div class="pod ${cls}"><div class="medal">${p.r}</div><div class="nm">${esc(p.name)}</div>
-      <div class="v">${fmt(p.km)}</div><div class="u">กิโลเมตร</div>${badges(p.badges,true)}</div>`:'<div></div>';
+    const card=(p,cls)=>p?`<div class="pod ${cls}"><div class="medal">${p.r}</div><div class="nm">${esc(nm(p.name))}</div>
+      <div class="v">${fmt(p.km)}</div><div class="u">${L().km}</div>${badges(p.badges,true)}</div>`:'<div></div>';
     $('podium').innerHTML=pod.length?card(pod[1],'p2')+card(pod[0],'p1')+card(pod[2],'p3'):'';
     const top=ranked.length?ranked[0].km||1:1;
     const row=p=>`<li><span class="rk">${p.r}</span>
-        <span class="nmcol"><span class="nmline"><b>${esc(p.name)}</b>${mini(p.badges)}</span><span class="bar"><i style="width:${Math.max(3,Math.min(100,p.km/top*100)).toFixed(1)}%"></i></span></span>
-        <span class="km">${fmt(p.km)}<small>กม.</small></span></li>`;
-    const draw=()=>{
-      const q=$('q').value.trim().toLowerCase();
-      if(!ranked.length){$('board').innerHTML='<li class="start"><b>ยังไม่มีใครขึ้นกระดาน</b>ส่งผลวิ่งครั้งแรก แล้วรอทีมตรวจผลไม่นาน ชื่อคุณจะขึ้นที่นี่<a href="'+RUN_FORM+'" target="_blank" rel="noopener">ส่งผลวิ่ง</a></li>';return;}
-      const list=q?ranked.filter(p=>String(p.name).toLowerCase().includes(q)):ranked.slice(3,100);
-      $('board').innerHTML=list.length?list.map(row).join('')
-        :q?`<li class="empty">ไม่พบชื่อ “${esc($('q').value.trim())}” ในตารางอันดับ</li>`:'<li class="empty">ยังมีผู้เข้าร่วมแค่ 3 อันดับแรก</li>';
-      $('ppl').textContent=q?`พบ ${list.length} คน`:`${d.board.length} คน`;
-    };
-    $('q').addEventListener('input',()=>{closePop();draw();});
-    draw();
-  }).catch(()=>{$('updated').textContent='โหลดข้อมูลไม่สำเร็จ';$('board').innerHTML='<li class="empty">โหลดอันดับไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง<br><button type="button" class="retry" onclick="location.reload()">ลองอีกครั้ง</button></li>';});
+        <span class="nmcol"><span class="nmline"><b>${esc(nm(p.name))}</b>${mini(p.badges)}</span><span class="bar"><i style="width:${Math.max(3,Math.min(100,p.km/top*100)).toFixed(1)}%"></i></span></span>
+        <span class="km">${fmt(p.km)}<small>${L().kmS}</small></span></li>`;
+    const q=$('q').value.trim().toLowerCase();
+    if(!ranked.length){$('board').innerHTML=`<li class="start">${L().empty}<a href="${RUN_FORM}" target="_blank" rel="noopener">${L().submit}</a></li>`;$('ppl').textContent=L().people(0);return;}
+    const list=q?ranked.filter(p=>String(p.name).toLowerCase().includes(q)||String(nm(p.name)).toLowerCase().includes(q)):ranked.slice(3,100);
+    $('board').innerHTML=list.length?list.map(row).join('')
+      :q?`<li class="empty">${L().noName(esc($('q').value.trim()))}</li>`:`<li class="empty">${L().only3}</li>`;
+    $('ppl').textContent=q?L().found(list.length):L().people(boardData.board.length);
+  }
+  $('q').addEventListener('input',()=>{closePop();drawBoard();});
+  function loadBoard(){
+    return api.board().then(d=>{
+      boardData=d; boardErr=false;
+      let rank=0,prev=null;
+      ranked=d.board.map((p,i)=>{if(p.km!==prev){rank=i+1;prev=p.km;}return {...p,r:rank};});
+      drawBoard();
+    }).catch(()=>{boardErr=true; boardData=null; drawBoard();});
+  }
 
-  // Layer 2: ระยะของฉัน
+  // ปุ่มรีเฟรช: โหลดอันดับใหม่ และถ้าเปิดผล "ระยะของฉัน" อยู่ก็โหลดผลนั้นใหม่ด้วย
+  function refresh(){
+    const b=$('refresh'); if(b.disabled) return;
+    b.disabled=true; b.classList.add('spin');
+    if(boardErr){$('board').innerHTML=`<li class="empty">${L().loading}</li>`;}
+    const jobs=[loadBoard()];
+    if(lastMe&&!$('me').hidden) jobs.push(lookup(lastMe.code,lastMe.pin,true));
+    Promise.all(jobs).finally(()=>{b.disabled=false; b.classList.remove('spin');});
+  }
+  $('refresh').onclick=refresh;
+
+  // ===== Layer 2: ระยะของฉัน =====
   // จำฉันไว้: เก็บโค้ด+เลขท้ายเบอร์ในเครื่องนี้เท่านั้น เปิดครั้งหน้าโหลดให้อัตโนมัติ
   const ME_KEY='rfe-me';
   const remembered=()=>{try{return JSON.parse(localStorage.getItem(ME_KEY)||'null');}catch(_){return null;}};
   const forget=()=>{try{localStorage.removeItem(ME_KEY);}catch(_){} };
+  let lastMe=null, lastData=null; // ผลล่าสุดที่เปิดดูอยู่ (ใช้ตอนรีเฟรช / สลับภาษา)
   // เส้นระดับ 10/30/60/100 กม. (ตำแหน่งตามระยะจริง)
   const track=m=>{const max=m.tiers[m.tiers.length-1]?.km||100;const pct=Math.min(100,m.km/max*100);
-    return `<div class="track" role="img" aria-label="ระยะ ${fmt(m.km)} จาก ${max} กม."><div class="ln"><i style="width:${pct.toFixed(1)}%"></i>${m.tiers.map((t,i)=>`<span class="st ${t.reached?'on':''} ${i===m.tiers.length-1?'end':''}" style="left:${(t.km/max*100).toFixed(1)}%" title="${esc(t.name)}"><span>${t.km}${i===m.tiers.length-1?' กม.':''}</span></span>`).join('')}</div></div>`;};
-  function renderMe(m){
+    return `<div class="track" role="img" aria-label="${L().of(fmt(m.km),max)}"><div class="ln"><i style="width:${pct.toFixed(1)}%"></i>${m.tiers.map((t,i)=>`<span class="st ${t.reached?'on':''} ${i===m.tiers.length-1?'end':''}" style="left:${(t.km/max*100).toFixed(1)}%" title="${esc(t.name)}"><span>${t.km}${i===m.tiers.length-1?' '+L().kmS:''}</span></span>`).join('')}</div></div>`;};
+  function renderMe(m,noAnim){
+    lastData=m;
+    const l=L();
     const next=m.tiers.find(t=>!t.reached);
-    const prevKm=[...m.tiers].reverse().find(t=>t.reached)?.km||0;
     // วงแหวนนับจากระยะเป้าสูงสุด (100 กม.) ให้ตรงกับเส้นระดับด้านล่าง
     const maxKm=m.tiers[m.tiers.length-1]?.km||100; const frac=Math.max(0,Math.min(1,m.km/maxKm));
     const R=76, C=2*Math.PI*R;
     const out=t=>t.left!=null&&t.left<=0;
     const waiting=m.tiers.filter(t=>t.reached&&!t.redeemed&&!out(t)).length;
-    const stockTxt=t=>t.left==null?'':out(t)?' · <span class="soldout">หมดแล้ว</span>':` · เหลือ ${t.left} / ${t.stock}`;
+    const stockTxt=t=>t.left==null?'':out(t)?` · <span class="soldout">${l.soldout}</span>`:` · ${l.left(t.left,t.stock)}`;
+    const mineSaved=remembered()&&remembered().c===m.code;
     $('me').innerHTML=`
       <div class="hero">
-        <div class="who"><span>${esc(m.code)}</span><b>${esc(m.name)}</b>${remembered()?'<button type="button" class="forget" id="forget">ไม่ใช่ฉัน / ลืมฉันในเครื่องนี้</button>':''}</div>
+        <div class="who"><span>${esc(m.code)}</span><b>${esc(nm(m.name))}</b>
+          <span class="melinks"><button type="button" class="forget" id="clear">${l.clear}</button>${mineSaved?`<button type="button" class="forget" id="forget">${l.forget}</button>`:''}</span></div>
         <div class="ring">
           <svg width="184" height="184" viewBox="0 0 184 184" aria-hidden="true">
             <circle class="bg" cx="92" cy="92" r="${R}"/>
-            <circle class="fg" id="ringfg" cx="92" cy="92" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/>
+            <circle class="fg" id="ringfg" cx="92" cy="92" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${noAnim?C*(1-frac):C}"/>
           </svg>
-          <div class="c"><b>${fmt(m.km)}</b><span>กิโลเมตร</span></div>
+          <div class="c"><b>${fmt(m.km)}</b><span>${l.km}</span></div>
         </div>
         ${track(m)}
-        <p class="next">${next?`อีก <b>${fmt(next.km-m.km)} กม.</b> ถึง ${esc(next.name)}`:'<b>ครบทุกระดับแล้ว</b>'}</p>
+        <p class="next">${next?l.next(fmt(next.km-m.km),esc(next.name)):l.allDone}</p>
         <div class="stats">
-          <div><b>${m.rank||'–'}</b><span>อันดับ</span></div>
-          <div><b>${m.runs.filter(r=>r.status==='ok').length}</b><span>ครั้งที่ผ่าน</span></div>
-          <div><b>${waiting}</b><span>รางวัลรอแลก</span></div>
+          <div><b>${m.rank||'–'}</b><span>${l.rank}</span></div>
+          <div><b>${m.runs.filter(r=>r.status==='ok').length}</b><span>${l.passed}</span></div>
+          <div><b>${waiting}</b><span>${l.waiting}</span></div>
         </div>
       </div>
       <div>
-        <p class="group-h"><span>Badge ของฉัน</span><span>${(m.badges||[]).length+((m.badges||[]).includes('half')?1:0)} / ${ALL.length}</span></p>
+        <p class="group-h"><span>${l.myBadges}</span><span>${(m.badges||[]).length+((m.badges||[]).includes('half')?1:0)} / ${ALL.length}</span></p>
         ${collection(m.badges)}
       </div>
       <div>
-        <p class="group-h"><span>ของรางวัล</span></p>
+        <p class="group-h"><span>${l.rewards}</span></p>
         <ul class="list">${m.tiers.map(t=>`<li class="rw${t.reached&&!t.redeemed&&!out(t)?' ready':''}">
-          <span class="k">${t.km}<small> กม.</small></span>
-          <span class="t">${esc(t.name)}<span>${esc(t.reward)}${t.redeemed?'':stockTxt(t)}</span></span>
-          ${t.redeemed?'<span class="state">แลกแล้ว ✓</span>':out(t)?'<span class="state">ของหมด</span>':t.reached?'<span class="state can">แลกได้</span>':`<span class="state">อีก ${fmt(t.km-m.km)} กม.</span>`}
+          <span class="k">${t.km}<small> ${l.kmS}</small></span>
+          <span class="t">${esc(t.name)}<span>${esc(rw(t.reward))}${t.redeemed?'':stockTxt(t)}</span></span>
+          ${t.redeemed?`<span class="state">${l.redeemed}</span>`:out(t)?`<span class="state">${l.out}</span>`:t.reached?`<span class="state can">${l.can}</span>`:`<span class="state">${l.more(fmt(t.km-m.km))}</span>`}
         </li>`).join('')}</ul>
-        ${waiting?`<p class="redeem"><b>มีรางวัลรอแลก ${waiting} ชิ้น</b> แสดงโค้ด ${esc(m.code)} พร้อมบัตรนิสิตหรือบัตรบุคลากรที่จุดแลกของรางวัล</p>`:''}
-        <p class="foot">ของมีจำนวนจำกัด มาแลกก่อนได้ก่อน</p>
+        ${waiting?`<p class="redeem">${l.redeem(waiting,esc(m.code))}</p>`:''}
+        <p class="foot">${l.limited}</p>
       </div>
       <div>
-        <p class="group-h"><span>ผลที่ส่งแล้ว</span></p>
+        <p class="group-h"><span>${l.runs}</span></p>
         <ul class="list">${m.runs.length?m.runs.map(r=>`<li class="rw">
-          <span class="k" style="font-weight:500;font-size:14px">${esc(thDate(r.date))}</span>
-          <span class="t">${fmt(r.km)} กม. · ${r.min} นาที${r.status==='no'?`${r.reason?`<span class="why">${esc(r.reason)}</span>`:''}<a class="redo" href="${RUN_FORM}" target="_blank" rel="noopener">ส่งผลใหม่</a>`:''}</span>
-          <span class="state ${r.status}">${r.status==='ok'?'ผ่าน':r.status==='no'?'ไม่ผ่าน':'รอตรวจ'}</span>
-        </li>`).join(''):'<li class="empty">ยังไม่มีผลที่ส่งเข้ามา</li>'}</ul>
+          <span class="k" style="font-weight:500;font-size:14px">${esc(day(r.date))}</span>
+          <span class="t">${fmt(r.km)} ${l.kmS} · ${r.min} ${l.min}${r.status==='no'?`${r.reason?`<span class="why">${esc(r.reason)}</span>`:''}<a class="redo" href="${RUN_FORM}" target="_blank" rel="noopener">${l.redo}</a>`:''}</span>
+          <span class="state ${r.status}">${l.st[r.status]||l.st.wait}</span>
+        </li>`).join(''):`<li class="empty">${l.noRuns}</li>`}</ul>
       </div>`;
     $('me').hidden=false; $('mehint').hidden=true;
-    const fg=$('forget'); if(fg) fg.onclick=()=>{forget();$('me').hidden=true;$('mehint').hidden=false;$('pin').value='';$('remember').checked=false;$('pin').focus();};
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=$('ringfg'); if(f) f.style.strokeDashoffset=C*(1-frac);}));
+    $('clear').onclick=clearMe;
+    const fg=$('forget'); if(fg) fg.onclick=()=>{forget();clearMe();};
+    if(!noAnim) requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=$('ringfg'); if(f) f.style.strokeDashoffset=C*(1-frac);}));
+  }
+  // ล้างค่า: ซ่อนผล ล้างช่องกรอก เพื่อดูโค้ดของเพื่อน (ไม่ลบ "จำฉันไว้" ของเจ้าของเครื่อง กด "ไม่ใช่ฉัน" ถ้าจะลบ)
+  function clearMe(){
+    lastMe=null; lastData=null;
+    $('me').hidden=true; $('me').innerHTML=''; $('mehint').hidden=false; $('meerr').hidden=true;
+    $('code').value=''; $('pin').value=''; $('remember').checked=false;
+    $('code').focus();
+    window.scrollTo({top:Math.max(0,$('v-me').getBoundingClientRect().top+window.scrollY-80),behavior:'smooth'});
+  }
+  function showErr(msg){$('meerr').textContent=msg;$('meerr').hidden=false;}
+  function lookup(c,pin,quiet){
+    const btn=$('find').querySelector('button'); btn.disabled=true;
+    return api.me(c,pin).then(m=>{
+      if(!m.found){$('me').hidden=true; lastMe=null; lastData=null; if(remembered()&&remembered().c===c) forget();
+        showErr(m.locked?L().locked:L().wrong);return;}
+      $('meerr').hidden=true;
+      try{localStorage.setItem('rfe-code',c);
+        if($('remember').checked) localStorage.setItem(ME_KEY,JSON.stringify({c,pin}));
+        else if(remembered()&&remembered().c===c) forget();}catch(_){}
+      lastMe={code:c,pin}; renderMe(m,quiet);
+    }).catch(()=>{showErr(L().meFail);}).finally(()=>{btn.disabled=false;});
   }
   $('find').addEventListener('submit',e=>{
     e.preventDefault();
     const c=norm($('code').value);
     $('meerr').hidden=true;
-    if(!c){$('meerr').textContent='กรอกเลขโค้ดหลัง RFE- เช่น 0012 หรือ 12';$('meerr').hidden=false;return;}
+    if(!c){showErr(L().errCode);return;}
     $('code').value=c.slice(4);
     const pin=$('pin').value.replace(/\D/g,'');
-    if(pin.length!==4){$('meerr').textContent='กรอกเลข 4 ตัวท้ายของเบอร์โทรที่ใช้ลงทะเบียน';$('meerr').hidden=false;$('pin').focus();return;}
-    const btn=$('find').querySelector('button'); btn.disabled=true;
-    api.me(c,pin).then(m=>{
-      if(!m.found){$('me').hidden=true; if(remembered()&&remembered().c===c) forget();
-        $('meerr').textContent=m.locked?'ใส่ผิดหลายครั้งเกินไป ลองใหม่อีกครั้งใน 15 นาที':'โค้ดหรือเลขท้ายเบอร์โทรไม่ถูกต้อง ตรวจสอบกับอีเมลลงทะเบียนอีกครั้ง';
-        $('meerr').hidden=false;return;}
-      try{localStorage.setItem('rfe-code',c);
-        if($('remember').checked) localStorage.setItem(ME_KEY,JSON.stringify({c,pin})); else localStorage.removeItem(ME_KEY);}catch(_){}
-      renderMe(m);
-    }).catch(()=>{$('meerr').textContent='โหลดไม่สำเร็จ ลองใหม่อีกครั้ง';$('meerr').hidden=false;}).finally(()=>{btn.disabled=false;});
+    if(pin.length!==4){showErr(L().errPin);$('pin').focus();return;}
+    lookup(c,pin);
   });
   $('code').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'').slice(0,4);if(v!==e.target.value)e.target.value=v;if(v.length===4&&e.inputType!=='deleteContentBackward')$('pin').focus();});
+
+  // สลับภาษา: วาดใหม่จากข้อมูลที่มีอยู่ ไม่ต้องโหลดซ้ำ
+  $('lang').onclick=()=>{
+    lang=lang==='th'?'en':'th';
+    try{localStorage.setItem('rfe-lang',lang);}catch(_){}
+    closePop(); applyStatic(); drawBoard();
+    if(lastData&&!$('me').hidden) renderMe(lastData,true);
+    if(!$('meerr').hidden) $('meerr').hidden=true;
+  };
+
+  applyStatic();
+  loadBoard();
   try{const saved=localStorage.getItem('rfe-code');if(saved)$('code').value=saved.replace(/^RFE-?/i,'');}catch(_){}
   const mine=remembered();
   if(mine&&mine.c&&mine.pin){
     $('code').value=mine.c.slice(4); $('pin').value=mine.pin; $('remember').checked=true;
     if(!matchMedia('(min-width:1000px)').matches)show('me',true);
-    $('find').dispatchEvent(new Event('submit',{cancelable:true}));
+    lookup(mine.c,mine.pin);
   }
 })();
 </script>
