@@ -12,6 +12,8 @@
 <meta property="og:title" content="RUN FOR ECON · Leaderboard">
 <meta property="og:description" content="ดูอันดับและเช็กระยะสะสมของคุณในโครงการวิ่งแลก ECON">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23FF8201%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%231E1206%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2213%22%20r%3D%224.5%22%20fill%3D%22%231E1206%22%20stroke%3D%22none%22/%3E%3Cpath%20d%3D%22M22%2026l10-5%207%207%207%203%22/%3E%3Cpath%20d%3D%22M32%2021l-4%2014%209%207-2%2012%22/%3E%3Cpath%20d%3D%22M28%2035l-6%209-9%201%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap">
 <style>
 /* Theme: SMO ECON KU (smoeconku.com) - orange band header, cream canvas, white cards, Anuphan / Sarabun / Instrument Serif */
@@ -68,6 +70,12 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px
 .refresh:hover{background:rgb(255 255 255 / .26)} .refresh:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .refresh:disabled{opacity:.7;cursor:default} .refresh.spin svg{animation:rfespin .8s linear infinite}
 @keyframes rfespin{to{transform:rotate(360deg)}}
+@keyframes shim{0%{background-position:100% 0}100%{background-position:0 0}}
+.sk{display:block;border-radius:8px;background:linear-gradient(90deg,var(--line) 0%,var(--line) 40%,color-mix(in srgb,var(--line) 45%,transparent) 50%,var(--line) 60%,var(--line) 100%);background-size:250% 100%;animation:shim 1.3s linear infinite}
+.pod.skc{min-height:150px;display:flex;flex-direction:column;align-items:center;gap:8px;justify-content:center}
+.pod.p1.skc{min-height:170px}
+.list li.skr{display:flex;align-items:center;gap:12px}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
 .melinks{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;margin-top:4px}
 .home:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .credit a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
@@ -286,7 +294,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
   <!-- Layer 1 -->
   <section class="view" id="v-board">
     <h2 class="col-h" data-i18n="tabBoard">อันดับ</h2>
-    <div class="podium" id="podium"></div>
+    <div class="podium" id="podium"><div class="pod p2 skc"><i class="sk" style="width:26px;height:26px;border-radius:50%"></i><i class="sk" style="width:60%;height:12px"></i><i class="sk" style="width:40%;height:22px"></i></div><div class="pod p1 skc"><i class="sk" style="width:26px;height:26px;border-radius:50%"></i><i class="sk" style="width:60%;height:12px"></i><i class="sk" style="width:40%;height:22px"></i></div><div class="pod p3 skc"><i class="sk" style="width:26px;height:26px;border-radius:50%"></i><i class="sk" style="width:60%;height:12px"></i><i class="sk" style="width:40%;height:22px"></i></div></div>
     <details class="legend">
       <summary data-i18n="legend">Badge ได้มาอย่างไร</summary>
       <ul>
@@ -304,7 +312,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
         <input id="q" type="search" placeholder="ค้นหาชื่อเล่นในตารางอันดับ" aria-label="ค้นหาชื่อในตารางอันดับ" data-i18n-ph="qPh" data-i18n-aria="qPh" autocomplete="off" enterkeyhint="search">
       </label>
       <p class="group-h"><span data-i18n="allRanks">อันดับทั้งหมด</span><span id="ppl"></span></p>
-      <ol class="list" id="board"><li class="empty" data-i18n="loading">กำลังโหลด…</li></ol>
+      <ol class="list" id="board" aria-busy="true"><li class="skr"><i class="sk" style="width:18px;height:14px"></i><i class="sk" style="flex:1;height:14px"></i><i class="sk" style="width:44px;height:14px"></i></li><li class="skr"><i class="sk" style="width:18px;height:14px"></i><i class="sk" style="flex:1;height:14px"></i><i class="sk" style="width:44px;height:14px"></i></li><li class="skr"><i class="sk" style="width:18px;height:14px"></i><i class="sk" style="flex:1;height:14px"></i><i class="sk" style="width:44px;height:14px"></i></li><li class="skr"><i class="sk" style="width:18px;height:14px"></i><i class="sk" style="flex:1;height:14px"></i><i class="sk" style="width:44px;height:14px"></i></li></ol>
     </div>
   </section>
 
@@ -370,7 +378,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
   };
   const TH={}; // เก็บข้อความไทยเดิมจาก HTML ตอนโหลด
   const T={
-    th:{updated:'อัปเดต',counted:'นับเฉพาะผลที่ผ่านการตรวจ',loadFail:'โหลดข้อมูลไม่สำเร็จ',boardFail:'โหลดอันดับไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง',retry:'ลองอีกครั้ง',
+    th:{updated:'อัปเดต',counted:'นับเฉพาะผลที่ผ่านการตรวจ',loadFail:'โหลดข้อมูลไม่สำเร็จ',boardFail:'โหลดอันดับไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง',retry:'ลองอีกครั้ง',stale:'แสดงข้อมูลล่าสุดที่จำไว้ (โหลดใหม่ไม่สำเร็จ)',
       people:n=>`${n} คน`,found:n=>`พบ ${n} คน`,km:'กิโลเมตร',kmS:'กม.',noName:q=>`ไม่พบชื่อ “${q}” ในตารางอันดับ`,only3:'ยังมีผู้เข้าร่วมแค่ 3 อันดับแรก',
       empty:'<b>ยังไม่มีใครขึ้นกระดาน</b>ส่งผลวิ่งครั้งแรก แล้วรอทีมตรวจผลไม่นาน ชื่อคุณจะขึ้นที่นี่',submit:'ส่งผลวิ่ง',
       allBadges:'Badge ทั้งหมด',seeBadges:'ดู badge ทั้งหมด',hot:'มาแรงสัปดาห์นี้',hotS:'มาแรง',got:'ได้แล้ว',anon:'ไม่ประสงค์ออกนาม',
@@ -383,7 +391,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
       errCode:'กรอกเลขโค้ดหลัง RFE- เช่น 0012 หรือ 12',errPin:'กรอกเลข 4 ตัวท้ายของเบอร์โทรที่ใช้ลงทะเบียน',
       locked:'ใส่ผิดหลายครั้งเกินไป ลองใหม่อีกครั้งใน 15 นาที',wrong:'โค้ดหรือเลขท้ายเบอร์โทรไม่ถูกต้อง ตรวจสอบกับอีเมลลงทะเบียนอีกครั้ง',meFail:'โหลดไม่สำเร็จ ลองใหม่อีกครั้ง',
       tba:'รอประกาศ',langBtn:'EN',langAria:'Switch to English',locale:'th-TH'},
-    en:{updated:'Updated',counted:'approved runs only',loadFail:'Couldn’t load data',boardFail:'Couldn’t load the rankings. Check your internet and try again.',retry:'Try again',
+    en:{updated:'Updated',counted:'approved runs only',loadFail:'Couldn’t load data',boardFail:'Couldn’t load the rankings. Check your internet and try again.',retry:'Try again',stale:'Showing saved data (couldn’t refresh)',
       people:n=>`${n} ${n===1?'person':'people'}`,found:n=>`${n} found`,km:'kilometres',kmS:'km',noName:q=>`No one named “${q}” in the rankings`,only3:'Only the top 3 so far',
       empty:'<b>No one on the board yet</b>Submit your first run and your name will appear here once the team approves it',submit:'Submit a run',
       allBadges:'All badges',seeBadges:'See all badges',hot:'Hot this week',hotS:'Hot',got:'Earned',anon:'Anonymous',
@@ -507,11 +515,11 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
   $('tab-board').onclick=()=>show('board'); $('tab-me').onclick=()=>show('me');
 
   // ===== Layer 1: อันดับรวม =====
-  let boardData=null, ranked=[], boardErr=false;
+  let boardData=null, ranked=[], boardErr=false, staleErr=false;
   function drawHead(){
     if(boardErr){$('updated').textContent=L().loadFail;return;}
     if(!boardData) return;
-    $('updated').textContent=L().updated+' '+new Date(boardData.updated).toLocaleString(L().locale,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+L().counted;
+    $('updated').textContent=staleErr?L().stale:L().updated+' '+new Date(boardData.updated).toLocaleString(L().locale,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+L().counted;
   }
   function drawBoard(){
     drawHead();
@@ -535,13 +543,24 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
     $('ppl').textContent=q?L().found(list.length):L().people(boardData.board.length);
   }
   $('q').addEventListener('input',()=>{closePop();drawBoard();});
+  // จำอันดับล่าสุดไว้ในเครื่อง: เปิดครั้งหน้าแสดงได้ทันที แล้วค่อยอัปเดตเบื้องหลัง
+  const BOARD_KEY='rfe-board';
+  function setBoard(d){
+    boardData=d; boardErr=false;
+    let rank=0,prev=null;
+    ranked=d.board.map((p,i)=>{if(p.km!==prev){rank=i+1;prev=p.km;}return {...p,r:rank};});
+    $('board').removeAttribute('aria-busy');
+    drawBoard();
+  }
   function loadBoard(){
     return api.board().then(d=>{
-      boardData=d; boardErr=false;
-      let rank=0,prev=null;
-      ranked=d.board.map((p,i)=>{if(p.km!==prev){rank=i+1;prev=p.km;}return {...p,r:rank};});
-      drawBoard();
-    }).catch(()=>{boardErr=true; boardData=null; drawBoard();});
+      if(!d||!Array.isArray(d.board)) throw new Error('bad data');
+      staleErr=false; setBoard(d);
+      if(live) try{localStorage.setItem(BOARD_KEY,JSON.stringify(d));}catch(_){}
+    }).catch(()=>{
+      if(boardData){staleErr=true; drawHead(); return;}
+      boardErr=true; drawBoard();
+    });
   }
 
   // ปุ่มรีเฟรช: โหลดอันดับใหม่ และถ้าเปิดผล "ระยะของฉัน" อยู่ก็โหลดผลนั้นใหม่ด้วย
@@ -664,7 +683,10 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
   };
 
   applyStatic();
-  loadBoard();
+  if(live) try{const c=JSON.parse(localStorage.getItem(BOARD_KEY)||'null'); if(c&&Array.isArray(c.board)) setBoard(c);}catch(_){}
+  // ระหว่างโหลดข้อมูลใหม่ ให้ไอคอนรีเฟรชหมุน จะได้รู้ว่ากำลังอัปเดต
+  $('refresh').classList.add('spin'); $('refresh').disabled=true;
+  loadBoard().finally(()=>{$('refresh').classList.remove('spin'); $('refresh').disabled=false;});
   try{const saved=localStorage.getItem('rfe-code');if(saved)$('code').value=saved.replace(/^RFE-?/i,'');}catch(_){}
   const mine=remembered();
   if(mine&&mine.c&&mine.pin){
