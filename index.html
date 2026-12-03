@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RUN FOR ECON · Leaderboard</title>
 <meta name="description" content="กระดานอันดับและเช็กระยะสะสมของโครงการวิ่งแลก ECON (RUN FOR ECON) สโมสรนิสิตคณะเศรษฐศาสตร์ มหาวิทยาลัยเกษตรศาสตร์">
 <meta name="theme-color" content="#FF8201">
@@ -11,16 +11,536 @@
 <meta property="og:title" content="RUN FOR ECON · Leaderboard">
 <meta property="og:description" content="ดูอันดับและเช็กระยะสะสมของคุณในโครงการวิ่งแลก ECON">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23FF8201%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%231E1206%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2213%22%20r%3D%224.5%22%20fill%3D%22%231E1206%22%20stroke%3D%22none%22/%3E%3Cpath%20d%3D%22M22%2026l10-5%207%207%207%203%22/%3E%3Cpath%20d%3D%22M32%2021l-4%2014%209%207-2%2012%22/%3E%3Cpath%20d%3D%22M28%2035l-6%209-9%201%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap">
 <style>
-  html,body{margin:0;height:100%;background:#FBF6EE}
-  @media (prefers-color-scheme:dark){html,body{background:#17110B}}
-  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
-  .fallback{position:fixed;left:0;right:0;bottom:0;padding:8px 16px;font:14px/1.4 Sarabun,system-ui,sans-serif;text-align:center;color:#A84F00}
-  .fallback a{color:inherit}
+/* Theme: SMO ECON KU (smoeconku.com) - orange band header, cream canvas, white cards, Anuphan / Sarabun / Instrument Serif */
+:root{
+  --bg:#F6F2EF; --surface:#ffffff; --fg:#1F1B19; --muted:#5E5651; --line:#ECE5E0; --fill:#EEE7E1;
+  --accent:#FF8201; --accent-text:#A84F00; --accent-soft:#FFE9D2; --accent-ink:#1E1206;
+  --ok:#1f7a35; --no:#c4161c; --wait:#a84f00;
+  --gold:#d4a017; --silver:#9a9490; --bronze:#b0703f;
+  --font:"Sarabun",system-ui,sans-serif;
+  --display:"Anuphan",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --shadow:0 1px 2px rgb(60 25 10 / .05),0 20px 44px -24px rgb(60 25 10 / .30);
+  --glass:rgb(238 231 225 / .62); --glass-hi:rgb(255 255 255 / .75); --seg-on:#ffffff;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14100E; --surface:#1F1A17; --fg:#F3EEEA; --muted:#A89E97; --line:#342C27; --fill:#2A231F;
+  --accent:#FF8F1F; --accent-text:#FFA34D; --accent-soft:rgb(255 130 1 / .16); --accent-ink:#1E1206;
+  --ok:#4cc26a; --no:#ff6b6b; --wait:#ffa34d;
+  --gold:#e3b53a; --silver:#b4aca6; --bronze:#cf8f5f;
+  --shadow:0 1px 0 rgb(255 255 255 / .03),0 18px 40px -26px rgb(0 0 0 / .8);
+  --glass:rgb(42 35 31 / .62); --glass-hi:rgb(255 255 255 / .10); --seg-on:#463C36;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#14100E; --surface:#1F1A17; --fg:#F3EEEA; --muted:#A89E97; --line:#342C27; --fill:#2A231F;
+  --accent:#FF8F1F; --accent-text:#FFA34D; --accent-soft:rgb(255 130 1 / .16); --accent-ink:#1E1206;
+  --ok:#4cc26a; --no:#ff6b6b; --wait:#ffa34d;
+  --gold:#e3b53a; --silver:#b4aca6; --bronze:#cf8f5f;
+  --shadow:0 1px 0 rgb(255 255 255 / .03),0 18px 40px -26px rgb(0 0 0 / .8);
+  --glass:rgb(42 35 31 / .62); --glass-hi:rgb(255 255 255 / .10); --seg-on:#463C36;
+  color-scheme:dark;}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:620px;margin:0 auto;padding-inline:16px;padding-block:24px 20px;display:flex;flex-direction:column;gap:24px}
+.band{position:relative;overflow:hidden;color:#fff;text-align:center;
+  background:radial-gradient(120% 160% at 50% 130%,#EE8A5E 0%,#FF8201 36%,#B23E15 74%,#7E2C0E 100%)}
+.band::before{content:"";position:absolute;inset:0;pointer-events:none;background-size:84px 60px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='100' viewBox='0 0 405 290'%3E%3Cpath fill='%23ffffff' fill-opacity='.07' d='M0 220 125 7l80 145L285 2l120 218z'/%3E%3C/svg%3E")}
+.band-in{position:relative;max-width:620px;margin:0 auto;padding:26px 16px 28px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.home{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:5px;font:600 12px var(--display);letter-spacing:.02em;color:#fff;text-decoration:none;
+  padding:6px 11px 6px 9px;border-radius:999px;background:rgb(255 255 255 / .14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:inset 0 0 0 1px rgb(255 255 255 / .32);opacity:.9;transition:opacity .15s,background .15s}
+.theme{left:auto;right:12px;padding:6px;width:30px;height:30px;justify-content:center;border:0;cursor:pointer}
+.theme .sun{display:none}
+:root[data-theme="dark"] .theme .sun{display:block} :root[data-theme="dark"] .theme .moon{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .theme .sun{display:block} :root:not([data-theme="light"]) .theme .moon{display:none}}
+.home:hover{opacity:1;background:rgb(255 255 255 / .24)}
+.home:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.credit a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.credit a:hover{color:var(--accent-text);border-color:currentColor}
+.mark{width:42px;height:31px;fill:#fff;margin-bottom:4px}
+.credit{font:600 11px var(--display);letter-spacing:.14em;color:var(--muted);text-align:center;margin:0;padding:4px 16px 32px;text-transform:uppercase}
+.eyebrow{font:600 12px var(--display);color:rgb(255 255 255 / .88);letter-spacing:.14em;text-transform:uppercase}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(36px,10vw,48px);letter-spacing:-.025em;line-height:1.05;margin:0}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+.sub{font-size:14px;color:rgb(255 255 255 / .85);margin:0}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.actions a{font:600 15px var(--display);text-decoration:none;padding:10px 20px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.actions a.pri{background:#fff;color:var(--accent-ink);box-shadow:0 0 0 4px rgb(255 255 255 / .25),0 10px 24px -10px rgb(60 25 10 / .5)}
+.actions a.pri svg{color:var(--accent)}
+.actions a.sec{color:#fff;background:linear-gradient(180deg,rgb(255 255 255 / .28),rgb(255 255 255 / .10));-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .45),inset 0 1px 0 rgb(255 255 255 / .6),0 8px 20px -10px rgb(60 25 10 / .45)}
+.actions a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.demo{font-size:13px;color:var(--muted);text-align:center;margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;border-radius:999px;padding:3px;width:min(100%,320px);align-self:center;position:sticky;top:10px;z-index:10;
+  background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+  box-shadow:inset 0 0 0 .5px var(--glass-hi),inset 0 1px 0 var(--glass-hi),0 10px 28px -14px rgb(60 25 10 / .35)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.seg{background:var(--fill)}}
+.seg button{border-radius:999px!important;font:500 14px var(--display);border:0;border-radius:8px;padding:7px 0;background:transparent;color:var(--fg);cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--seg-on);font-weight:600;box-shadow:0 1px 3px rgb(0 0 0 / .12),0 0 0 .5px rgb(0 0 0 / .04)}
+button:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+.view{display:flex;flex-direction:column;gap:22px}
+.view[hidden],.me[hidden],.intro[hidden]{display:none!important}
+.group-h{font-family:var(--display);font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.01em;margin:0 0 6px 16px;display:flex;justify-content:space-between;padding-right:16px}
+
+/* podium */
+.podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:10px;align-items:end}
+.pod{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:18px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.pod.p1{padding-block:26px 22px}
+.medal{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;margin-bottom:8px}
+.p1 .medal{width:34px;height:34px;font-size:15px;background:var(--gold)}
+.p2 .medal{background:var(--silver)} .p3 .medal{background:var(--bronze)}
+.pod .nm{font-weight:600;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .v{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.p1 .v{font-size:34px}
+.pod .u{font-size:12px;color:var(--muted)}
+
+/* inset grouped list */
+.list{list-style:none;margin:0;padding:0 0 0 16px;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.list li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:13px 16px 13px 0;border-bottom:.5px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.rk{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:center}
+.nmcol{min-width:0;display:flex;flex-direction:column;gap:6px}
+.nmcol b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badges{display:flex;flex-wrap:wrap;gap:4px}
+.pod .badges{justify-content:center;margin-top:8px}
+.hero .badges{justify-content:center;margin-top:6px}
+.pill{font-size:11.5px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;white-space:nowrap;background:var(--accent-soft);color:var(--accent-text)}
+.pill.hot{background:var(--accent);color:var(--accent-ink)}
+.pill.more{background:var(--fill);color:var(--muted);border:0;font-family:inherit;cursor:pointer}
+.pill.more:hover,.pill.more[aria-expanded="true"]{background:color-mix(in srgb,var(--fg) 14%,var(--fill));color:var(--fg)}
+.pop{position:absolute;z-index:20;min-width:170px;max-width:240px;background:var(--surface);border-radius:14px;padding:10px;
+  box-shadow:0 0 0 .5px var(--line),0 10px 30px rgb(0 0 0 / .16);display:flex;flex-direction:column;gap:6px;
+  animation:popin .14s ease-out;transform-origin:top left}
+.pop[hidden]{display:none}
+.pop .pill{align-self:flex-start}
+.pop .ph{font-size:12px;color:var(--muted);padding:0 2px 2px}
+@keyframes popin{from{opacity:0;transform:scale(.96) translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.pop{animation:none}}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+.bcell{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
+.bicon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--accent-soft);color:var(--accent-text)}
+.bcell.hot .bicon{background:var(--accent);color:var(--accent-ink)}
+.bcell b{font-size:12.5px;font-weight:600;line-height:1.25}
+.bcell span{font-size:11px;color:var(--muted);line-height:1.3}
+.bcell.off .bicon{background:var(--fill);color:var(--muted)}
+.bcell.off b{color:var(--muted);font-weight:500}
+details.legend{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:0 16px}
+details.legend summary{cursor:pointer;list-style:none;padding:13px 0;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+details.legend summary::-webkit-details-marker{display:none}
+details.legend summary::after{content:"›";display:inline-block;color:var(--muted);font-size:20px;line-height:1;transition:transform .2s}
+details.legend[open] summary::after{transform:rotate(90deg)}
+.legend ul{list-style:none;margin:0;padding:0 0 8px;border-top:.5px solid var(--line)}
+.legend li{display:grid;grid-template-columns:128px 1fr;gap:10px;align-items:center;padding:9px 0;font-size:13.5px;color:var(--muted)}
+.legend li .pill{justify-self:start}
+.km{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.km small{font-weight:400;font-size:13px;color:var(--muted);margin-left:3px}
+.empty{display:block!important;padding:28px 16px 28px 0;text-align:center;color:var(--muted)}
+
+/* my view */
+form.search{display:flex;flex-wrap:wrap;gap:10px}
+.field.wide{flex-basis:100%}
+.prefix{font:600 17px var(--font);color:var(--muted);letter-spacing:.02em;margin-right:-6px;user-select:none}
+.field input.pin{text-transform:none;letter-spacing:.25em}
+.field input.pin::placeholder{letter-spacing:0}
+.field{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:14px;padding:0 14px;box-shadow:inset 0 0 0 1px var(--line)}
+.field svg{flex:none;color:var(--muted)}
+.field input{flex:1;min-width:0;border:0;background:transparent;color:var(--fg);font:500 17px var(--font);padding:11px 0;text-transform:uppercase;letter-spacing:.02em}
+.field input::placeholder{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400}
+.field input:focus-visible{outline:none}
+.field:focus-within{box-shadow:inset 0 0 0 1.5px var(--accent),0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+form.search button{flex:none;min-height:46px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:600 16px var(--display);padding:0 24px;cursor:pointer}
+#board li{grid-template-columns:28px 1fr auto;gap:12px}
+.nmline{display:flex;align-items:center;gap:6px;min-width:0}
+.nmline b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.bar{display:block;height:4px;border-radius:99px;background:var(--fill);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),#FFB15C)}
+.bmini{display:inline-flex;gap:3px;border:0;background:none;padding:2px;margin:-2px 0;cursor:pointer;flex:none;border-radius:999px}
+.bmini span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 9.5px var(--display);letter-spacing:-.02em;background:var(--accent-soft);color:var(--accent-text)}
+.bmini span.hot{background:var(--accent);color:var(--accent-ink)}
+.bmini svg{width:11px;height:11px}
+.bmini[aria-expanded="true"] span{box-shadow:0 0 0 1.5px var(--accent)}
+.board-q{margin-bottom:12px}
+.field.board-q input{text-transform:none;letter-spacing:0;font-size:16px}
+.field.board-q input::-webkit-search-cancel-button{cursor:pointer}
+.hint{font-size:13px;color:var(--muted);margin:0;text-align:center}
+.err{font-size:14px;color:var(--no);margin:0;text-align:center}
+.me{display:flex;flex-direction:column;gap:22px}
+.hero{background:var(--surface);border-radius:24px;box-shadow:var(--shadow);padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.hero .who{display:flex;flex-direction:column;gap:2px}
+.hero .who span{font-size:13px;color:var(--muted);letter-spacing:.04em}
+.hero .who b{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.ring{position:relative;width:184px;height:184px}
+.ring svg{display:block;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .c b{font-family:var(--display);font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.ring .c span{font-size:13px;color:var(--muted);margin-top:4px}
+.ring circle{fill:none;stroke-width:16;stroke-linecap:round}
+.ring .bg{stroke:var(--fill)} .ring .fg{stroke:var(--accent);transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.next{font-size:15px;margin:0}
+.next b{font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border-top:.5px solid var(--line);padding-top:14px}
+.stats div{display:flex;flex-direction:column;gap:2px}
+.stats div+div{border-left:.5px solid var(--line)}
+.stats b{font-family:var(--display);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;color:var(--muted)}
+.rw{grid-template-columns:56px 1fr auto!important}
+.rw .k{font-weight:600;font-variant-numeric:tabular-nums}
+.rw .k small{font-weight:400;font-size:12px;color:var(--muted)}
+.rw .t{min-width:0}
+.rw .t span{display:block;font-size:13px;color:var(--muted)}
+.state{font-size:14px;color:var(--muted);white-space:nowrap}
+.state.can{color:var(--accent-text);font-weight:600}
+.state.ok{color:var(--ok);font-weight:500} .state.no{color:var(--no);font-weight:500} .state.wait{color:var(--wait);font-weight:500}
+.soldout{color:var(--no);font-weight:500}
+.why{display:block;font-size:12px;color:var(--no)}
+.foot{font-size:13px;color:var(--muted);margin:8px 16px 0}
+.remember{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);cursor:pointer;margin:-10px 4px 0;align-self:flex-start}
+.remember input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.forget{border:0;background:none;padding:2px 4px;font:500 12.5px var(--font);color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.forget:hover{color:var(--accent-text)}
+.track{width:100%;padding:4px 10px 0}
+.track .ln{position:relative;height:6px;border-radius:99px;background:var(--fill);margin:0 0 30px}
+.track .ln i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:var(--accent)}
+.track .st{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 2px var(--line)}
+.track .st.on{background:var(--accent);box-shadow:0 0 0 3px var(--surface)}
+.track .st span{position:absolute;top:18px;left:50%;transform:translateX(-50%);font:600 12px var(--display);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.track .st.on span{color:var(--fg)}
+.track .st.end span{left:auto;right:-2px;transform:none}
+#v-me .track .st{background:var(--bg)}
+#v-me .track .st.on{background:var(--accent);box-shadow:0 0 0 3px var(--bg)}
+.rw.ready{background:var(--accent-soft);margin-left:-16px;padding-left:16px}
+.rw.ready .state.can{background:var(--accent);color:var(--accent-ink);padding:5px 11px;border-radius:999px;font-size:13px}
+.redeem{margin:10px 0 0;padding:12px 14px;border-radius:14px;background:var(--accent-soft);color:var(--fg);font-size:14px}
+.redeem b{color:var(--accent-text)}
+.redo{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;color:var(--accent-text);text-decoration:none}
+.redo:hover{text-decoration:underline}
+.retry{margin-top:10px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:600 14px var(--display);padding:8px 18px;cursor:pointer}
+.intro{list-style:none;margin:0;padding:16px 18px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;font-size:14px;color:var(--muted)}
+.intro li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
+.intro svg{color:var(--accent-text);margin-top:2px}
+.intro b{color:var(--fg);font-weight:600}
+.start{display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 16px 28px 0;text-align:center;color:var(--muted)}
+.start b{font:700 18px var(--display);color:var(--fg)}
+.start a{margin-top:8px;font:600 14px var(--display);text-decoration:none;background:var(--accent);color:var(--accent-ink);padding:8px 18px;border-radius:999px}
+@media (prefers-reduced-motion: reduce){.ring .fg{transition:none}}
+/* จอคอม: 2 คอลัมน์ อันดับ | ระยะของฉัน ไม่ต้องสลับแท็บ */
+.col-h{display:none}
+@media (min-width:1000px){
+  .band-in{max-width:1120px;padding:34px 24px 38px}
+  .home{left:24px;top:18px} .theme{left:auto;right:24px}
+  h1{font-size:56px}
+  .wrap{max-width:1120px;padding-inline:24px;padding-block:36px 48px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:32px;row-gap:24px;align-items:start}
+  .demo{grid-column:1/-1}
+  .wrap{padding-bottom:28px}
+  .seg{display:none}
+  #v-board,#v-me,#v-me[hidden],#v-board[hidden]{display:flex!important}
+  #v-board{grid-column:1}
+  #v-me{grid-column:2;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--surface);border-radius:24px;box-shadow:var(--shadow);padding:22px}
+  #v-me .hero,#v-me .list,#v-me .bgrid{box-shadow:none;background:var(--bg)}
+  #v-me .field{background:var(--bg)}
+  #v-me .intro{box-shadow:none;background:var(--bg)}
+  .col-h{display:block;font:700 22px var(--display);letter-spacing:-.01em;margin:0 0 -6px}
+}
 </style>
 </head>
 <body>
-<p class="fallback">หากหน้าไม่ขึ้น <a href="https://script.google.com/macros/s/AKfycbySgrZatjsC3m5W5wICjm2YY9FU4qSttycY7QzmuXXW01U4ZCXjZnWAElMhZntfNZZq2w/exec" target="_top">เปิดหน้า Leaderboard โดยตรง</a></p>
-<iframe src="https://script.google.com/macros/s/AKfycbySgrZatjsC3m5W5wICjm2YY9FU4qSttycY7QzmuXXW01U4ZCXjZnWAElMhZntfNZZq2w/exec" title="RUN FOR ECON Leaderboard" allow="clipboard-write"></iframe>
+
+<header class="band">
+  <div class="band-in">
+    <a class="home" href="https://smoeconku.com/" target="_blank" rel="noopener" aria-label="ไปเว็บไซต์สโมสรนิสิต smoeconku.com"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>smoeconku.com</a>
+    <button type="button" class="home theme" id="theme" aria-label="สลับโหมดมืด / สว่าง"><svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <svg class="mark" viewBox="-10 -10 425 310" aria-hidden="true"><path d="M0 220 125 7l80 145L285 2l120 218z"/><path d="M93 212h52v75H93zM255 212h52v75h-52z"/></svg>
+    <span class="eyebrow">SMO ECON KU · Leaderboard</span>
+    <h1>Run for <em>Econ.</em></h1>
+    <p class="sub" id="updated">กำลังโหลด…</p>
+    <nav class="actions">
+      <a class="pri" href="https://forms.gle/YCZocsWPh7dhY4UA9" target="_blank" rel="noopener">ส่งผลวิ่ง <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="sec" href="https://forms.gle/eQRMnrabfb5fSWYo8" target="_blank" rel="noopener">ลงทะเบียน</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="demo" id="demo" hidden>ข้อมูลตัวอย่าง · ลองใส่โค้ด 7 และเลข 1234</p>
+
+  <div class="seg" role="tablist">
+    <button id="tab-board" role="tab" aria-selected="true">อันดับ</button>
+    <button id="tab-me" role="tab" aria-selected="false">ระยะของฉัน</button>
+  </div>
+
+  <!-- Layer 1 -->
+  <section class="view" id="v-board">
+    <h2 class="col-h">อันดับ</h2>
+    <div class="podium" id="podium"></div>
+    <details class="legend">
+      <summary>Badge ได้มาอย่างไร</summary>
+      <ul>
+        <li><span class="pill hot">มาแรงสัปดาห์นี้</span>ระยะรวม 7 วันล่าสุด ติด 5 อันดับแรก</li>
+        <li><span class="pill">10K Runner</span>วิ่งครั้งเดียว 10 กม. ขึ้นไป</li>
+        <li><span class="pill">Half Marathon</span>วิ่งครั้งเดียว 21.1 กม. ขึ้นไป</li>
+        <li><span class="pill">Consistent</span>มีผลทุกสัปดาห์ ติดกัน 3 สัปดาห์ขึ้นไป</li>
+        <li><span class="pill">20 Runs Club</span>มีผลที่ผ่านการตรวจครบ 20 ครั้ง</li>
+        <li><span class="pill">Speedster</span>pace 5:00 นาที/กม. หรือเร็วกว่า ในการวิ่ง 5 กม. ขึ้นไป</li>
+      </ul>
+    </details>
+    <div>
+      <label class="field board-q">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="ค้นหาชื่อเล่นในตารางอันดับ" aria-label="ค้นหาชื่อในตารางอันดับ" autocomplete="off" enterkeyhint="search">
+      </label>
+      <p class="group-h"><span>อันดับทั้งหมด</span><span id="ppl"></span></p>
+      <ol class="list" id="board"><li class="empty">กำลังโหลด…</li></ol>
+    </div>
+  </section>
+
+  <!-- Layer 2 -->
+  <section class="view" id="v-me" hidden>
+    <h2 class="col-h">ระยะของฉัน</h2>
+    <form class="search" id="find" autocomplete="off">
+      <label class="field wide">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="prefix" aria-hidden="true">RFE-</span><input id="code" placeholder="เลขโค้ด เช่น 0012" aria-label="เลขโค้ดลงทะเบียน (ต่อจาก RFE-)" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
+      </label>
+      <label class="field">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <input id="pin" class="pin" placeholder="เลข 4 ตัวท้ายเบอร์โทร" aria-label="เลข 4 ตัวท้ายเบอร์โทรที่ใช้ลงทะเบียน" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
+      </label>
+      <button type="submit">ดูผล</button>
+    </form>
+    <label class="remember"><input type="checkbox" id="remember"> จำฉันไว้ในเครื่องนี้ ครั้งหน้าไม่ต้องกรอกใหม่</label>
+    <ul class="intro" id="mehint">
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><b>โค้ดอยู่ในอีเมลลงทะเบียน</b> พิมพ์แค่ตัวเลขหลัง RFE- และเลข 4 ตัวท้ายเบอร์โทรที่ใช้ลงทะเบียน</span></li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>ดูระยะสะสม อันดับ และผลที่ส่งแล้วว่า<b>ผ่าน รอตรวจ หรือไม่ผ่าน</b></span></li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span>เช็กว่าถึงระดับไหนแล้ว และมี<b>ของรางวัลรอแลก</b>หรือยัง</span></li>
+    </ul>
+    <p class="err" id="meerr" hidden></p>
+    <div class="me" id="me" hidden></div>
+  </section>
+</div>
+<p class="credit"><a href="https://smoeconku.com/" target="_blank" rel="noopener">Student Union · Faculty of Economics · Kasetsart University</a></p>
+
+<script>
+(function(){
+  const TIERS_DEMO=[{km:10,name:'Starter',reward:'สติกเกอร์ / พวงกุญแจ'},{km:30,name:'Runner',reward:'ผ้าบัฟ / ขวดน้ำ'},{km:60,name:'Econ Pacer',reward:'เสื้อโครงการ'},{km:100,name:'Finisher',reward:'เหรียญ + ใบประกาศ'}];
+  // ข้อมูลมาจาก Apps Script (Web App /exec) ซึ่งอ่านจาก Google Sheet · เปิดด้วย ?demo=1 เพื่อดูข้อมูลตัวอย่าง
+  const API='https://script.google.com/macros/s/AKfycbySgrZatjsC3m5W5wICjm2YY9FU4qSttycY7QzmuXXW01U4ZCXjZnWAElMhZntfNZZq2w/exec';
+  const gas=!!(window.google&&google.script&&google.script.run);
+  const live=!/[?&]demo=1/.test(location.search);
+  const json=r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();};
+  const call=(fn,arg)=>gas
+    ?new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](arg))
+    :fn==='getLeaderboard'
+      ?fetch(API+'?api=board').then(json)
+      :fetch(API,{method:'POST',body:JSON.stringify({action:fn,...arg})}).then(json);
+
+  // ข้อมูลตัวอย่าง ใช้เฉพาะตอนเปิดนอก Apps Script
+  const DEMO=(()=>{
+    const names=['ต้นกล้า','มายด์','ภูมิ','แพรว','อ.วีระ','บอส','ฝน','พี่นิด','กาย','ปลื้ม','อ.สุดา','ไอซ์','ข้าวหอม','พี่โอ๋','ซัน','ออม','นนท์','ใบเตย'];
+    const kms=[118.4,96.2,88,72.5,64.1,61,55.3,48.2,41,37.5,33.3,28.9,22.4,18,12.6,9.8,5.2,3];
+    const people=names.map((n,i)=>({id:'RFE-'+String(i+1).padStart(4,'0'),name:n,km:kms[(i*7)%18]}));
+    people.sort((a,b)=>b.km-a.km); people.forEach((p,i)=>p.rank=i+1);
+    const bd=i=>[[0,3,9].includes(i)?'hot':null,[0,4].includes(i)?'half':[1,2,3,5,7,9].includes(i)?'10k':null,[2,5].includes(i)?'speed':null,[0,1,6,8,12].includes(i)?'consistent':null,[0,1].includes(i)?'club':null].filter(Boolean);
+    people.forEach((p,i)=>p.badges=bd(i));
+    return {
+      getLeaderboard:()=>({updated:new Date().toISOString(),participants:24,board:people.map(p=>({rank:p.rank,name:p.name,km:p.km,badges:p.badges}))}),
+      lookup:(c,pin)=>{const p=people.find(x=>x.id===c); if(!p||pin!=='1234') return {found:false};
+        return {found:true,code:c,name:p.name,km:p.km,badges:p.badges,rank:p.rank,of:people.length,
+          tiers:TIERS_DEMO.map((t,i)=>({...t,reached:p.km>=t.km,redeemed:p.km>=t.km&&i===0,stock:[200,120,80,30][i],left:[143,0,21,9][i]})),
+          runs:[{date:'2026-10-14',km:5.2,min:33,status:'wait',reason:''},{date:'2026-10-12',km:10,min:24,status:'no',reason:'ภาพเป็นกิจกรรมปั่นจักรยาน'},{date:'2026-10-10',km:8.4,min:52,status:'ok',reason:''},{date:'2026-10-07',km:6,min:39,status:'ok',reason:''}]};}
+    };
+  })();
+  const api={
+    board:()=>live?call('getLeaderboard'):Promise.resolve(DEMO.getLeaderboard()),
+    me:(c,pin)=>live?call('lookup',{code:c,pin}):Promise.resolve(DEMO.lookup(c,pin))
+  };
+  const $=id=>document.getElementById(id);
+  const RUN_FORM='https://forms.gle/YCZocsWPh7dhY4UA9';
+  // โหมดมืด/สว่าง: ค่าเริ่มต้นตามเครื่อง กดปุ่มเพื่อสลับ และจำไว้ในเครื่องนั้น
+  const root=document.documentElement;
+  try{const t=localStorage.getItem('rfe-theme'); if(t==='dark'||t==='light') root.dataset.theme=t;}catch(_){}
+  $('theme').addEventListener('click',()=>{
+    const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme=dark?'light':'dark';
+    try{localStorage.setItem('rfe-theme',root.dataset.theme);}catch(_){}
+  });
+  if(!live) $('demo').hidden=false;
+
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const BADGE={hot:'<span class="pill hot">มาแรงสัปดาห์นี้</span>','10k':'<span class="pill">10K Runner</span>',half:'<span class="pill">Half Marathon</span>',
+    consistent:'<span class="pill">Consistent</span>',club:'<span class="pill">20 Runs Club</span>',speed:'<span class="pill">Speedster</span>'};
+  // แสดงในหน้าอันดับแค่ badge ที่หายากที่สุด 1 อัน + จำนวนที่เหลือ
+  const PRIORITY=['hot','half','club','consistent','speed','10k'];
+  const badges=(b,short)=>{
+    if(!b||!b.length) return '';
+    const top=[...b].sort((x,y)=>PRIORITY.indexOf(x)-PRIORITY.indexOf(y))[0];
+    const first=short&&top==='hot'?'<span class="pill hot">มาแรง</span>':(BADGE[top]||'');
+    const all=[...b].sort((x,y)=>PRIORITY.indexOf(x)-PRIORITY.indexOf(y)).join(',');
+    return `<span class="badges">${first}${b.length>1?`<button type="button" class="pill more" data-b="${all}" aria-expanded="false" aria-label="ดู badge ทั้งหมด">+${b.length-1}</button>`:''}</span>`;
+  };
+  const ALL=[['hot','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>','มาแรงสัปดาห์นี้','ติด Top 5 ระยะ 7 วัน'],['10k','10K','10K Runner','ครั้งเดียว 10 กม.'],['half','21K','Half Marathon','ครั้งเดียว 21.1 กม.'],
+    ['consistent','3W','Consistent','ทุกสัปดาห์ 3 สัปดาห์'],['club','20','20 Runs Club','ผ่าน 20 ครั้ง'],['speed','5:00','Speedster','pace ≤ 5:00 ที่ 5 กม.+']];
+  const collection=b=>`<div class="bgrid">${ALL.map(([k,ic,name,how])=>{
+    const on=(b||[]).includes(k)||(k==='10k'&&(b||[]).includes('half'));
+    return `<div class="bcell ${on?'':'off'} ${k==='hot'&&on?'hot':''}"><div class="bicon">${ic}</div><b>${name}</b><span>${on?'ได้แล้ว':how}</span></div>`;}).join('')}</div>`;
+  // ตาราง: badge แบบไอคอนเล็ก (กดดูชื่อเต็ม)
+  const MINI={hot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>','10k':'10',half:'21',consistent:'3W',club:'20',
+    speed:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'};
+  const mini=b=>{if(!b||!b.length) return '';const s=[...b].sort((x,y)=>PRIORITY.indexOf(x)-PRIORITY.indexOf(y));
+    return `<button type="button" class="bmini" data-b="${s.join(',')}" aria-expanded="false" aria-label="ดู badge ทั้งหมด ${s.length} อัน">${s.map(k=>`<span class="${k==='hot'?'hot':''}">${MINI[k]||''}</span>`).join('')}</button>`;};
+  const fmt=n=>Number(n||0).toLocaleString('th-TH',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const norm=v=>{const m=String(v||'').trim().toUpperCase().match(/^(?:RFE-?)?(\d{1,4})$/);return m?'RFE-'+m[1].padStart(4,'0'):'';};
+  const thDate=s=>{const d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString('th-TH',{day:'numeric',month:'short'});};
+
+  // popup รายการ badge เมื่อกด +N, กดที่อื่นแล้วปิด
+  const pop=document.createElement('div'); pop.className='pop'; pop.hidden=true; pop.setAttribute('role','dialog'); document.body.appendChild(pop);
+  let popFor=null;
+  const closePop=()=>{if(popFor){popFor.setAttribute('aria-expanded','false');popFor=null;} pop.hidden=true;};
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('.pill.more,.bmini');
+    if(btn){
+      e.stopPropagation();
+      if(popFor===btn){closePop();return;}
+      closePop();
+      pop.innerHTML='<div class="ph">Badge ทั้งหมด</div>'+btn.dataset.b.split(',').map(k=>BADGE[k]||'').join('');
+      pop.hidden=false; popFor=btn; btn.setAttribute('aria-expanded','true');
+      const r=btn.getBoundingClientRect(), w=pop.offsetWidth, h=pop.offsetHeight;
+      let left=r.left+window.scrollX; left=Math.min(left,window.scrollX+document.documentElement.clientWidth-w-12); left=Math.max(left,window.scrollX+12);
+      let top=r.bottom+window.scrollY+6;
+      if(r.bottom+h+12>window.innerHeight&&r.top-h-6>0) top=r.top+window.scrollY-h-6;
+      pop.style.left=left+'px'; pop.style.top=top+'px';
+      return;
+    }
+    if(!pop.contains(e.target)) closePop();
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=popFor;closePop();b&&b.focus();}});
+  window.addEventListener('resize',closePop);
+
+  function show(which,noFocus){
+    closePop();
+    const b=which==='board';
+    $('tab-board').setAttribute('aria-selected',b); $('tab-me').setAttribute('aria-selected',!b);
+    $('v-board').hidden=!b; $('v-me').hidden=b;
+    if(!b&&!noFocus) setTimeout(()=>$('code').focus(),0);
+  }
+  $('tab-board').onclick=()=>show('board'); $('tab-me').onclick=()=>show('me');
+
+  // Layer 1: อันดับรวม
+  api.board().then(d=>{
+    $('updated').textContent='อัปเดต '+new Date(d.updated).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · นับเฉพาะผลที่ผ่านการตรวจ';
+    $('ppl').textContent=`${d.board.length} คน`;
+    let rank=0,prev=null;
+    const ranked=d.board.map((p,i)=>{if(p.km!==prev){rank=i+1;prev=p.km;}return {...p,r:rank};});
+    const pod=ranked.slice(0,3);
+    const card=(p,cls)=>p?`<div class="pod ${cls}"><div class="medal">${p.r}</div><div class="nm">${esc(p.name)}</div>
+      <div class="v">${fmt(p.km)}</div><div class="u">กิโลเมตร</div>${badges(p.badges,true)}</div>`:'<div></div>';
+    $('podium').innerHTML=pod.length?card(pod[1],'p2')+card(pod[0],'p1')+card(pod[2],'p3'):'';
+    const top=ranked.length?ranked[0].km||1:1;
+    const row=p=>`<li><span class="rk">${p.r}</span>
+        <span class="nmcol"><span class="nmline"><b>${esc(p.name)}</b>${mini(p.badges)}</span><span class="bar"><i style="width:${Math.max(3,Math.min(100,p.km/top*100)).toFixed(1)}%"></i></span></span>
+        <span class="km">${fmt(p.km)}<small>กม.</small></span></li>`;
+    const draw=()=>{
+      const q=$('q').value.trim().toLowerCase();
+      if(!ranked.length){$('board').innerHTML='<li class="start"><b>ยังไม่มีใครขึ้นกระดาน</b>ส่งผลวิ่งครั้งแรก แล้วรอทีมตรวจผลไม่นาน ชื่อคุณจะขึ้นที่นี่<a href="'+RUN_FORM+'" target="_blank" rel="noopener">ส่งผลวิ่ง</a></li>';return;}
+      const list=q?ranked.filter(p=>String(p.name).toLowerCase().includes(q)):ranked.slice(3,100);
+      $('board').innerHTML=list.length?list.map(row).join('')
+        :q?`<li class="empty">ไม่พบชื่อ “${esc($('q').value.trim())}” ในตารางอันดับ</li>`:'<li class="empty">ยังมีผู้เข้าร่วมแค่ 3 อันดับแรก</li>';
+      $('ppl').textContent=q?`พบ ${list.length} คน`:`${d.board.length} คน`;
+    };
+    $('q').addEventListener('input',()=>{closePop();draw();});
+    draw();
+  }).catch(()=>{$('updated').textContent='โหลดข้อมูลไม่สำเร็จ';$('board').innerHTML='<li class="empty">โหลดอันดับไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง<br><button type="button" class="retry" onclick="location.reload()">ลองอีกครั้ง</button></li>';});
+
+  // Layer 2: ระยะของฉัน
+  // จำฉันไว้: เก็บโค้ด+เลขท้ายเบอร์ในเครื่องนี้เท่านั้น เปิดครั้งหน้าโหลดให้อัตโนมัติ
+  const ME_KEY='rfe-me';
+  const remembered=()=>{try{return JSON.parse(localStorage.getItem(ME_KEY)||'null');}catch(_){return null;}};
+  const forget=()=>{try{localStorage.removeItem(ME_KEY);}catch(_){} };
+  // เส้นระดับ 10/30/60/100 กม. (ตำแหน่งตามระยะจริง)
+  const track=m=>{const max=m.tiers[m.tiers.length-1]?.km||100;const pct=Math.min(100,m.km/max*100);
+    return `<div class="track" role="img" aria-label="ระยะ ${fmt(m.km)} จาก ${max} กม."><div class="ln"><i style="width:${pct.toFixed(1)}%"></i>${m.tiers.map((t,i)=>`<span class="st ${t.reached?'on':''} ${i===m.tiers.length-1?'end':''}" style="left:${(t.km/max*100).toFixed(1)}%" title="${esc(t.name)}"><span>${t.km}${i===m.tiers.length-1?' กม.':''}</span></span>`).join('')}</div></div>`;};
+  function renderMe(m){
+    const next=m.tiers.find(t=>!t.reached);
+    const prevKm=[...m.tiers].reverse().find(t=>t.reached)?.km||0;
+    // วงแหวนนับจากระยะเป้าสูงสุด (100 กม.) ให้ตรงกับเส้นระดับด้านล่าง
+    const maxKm=m.tiers[m.tiers.length-1]?.km||100; const frac=Math.max(0,Math.min(1,m.km/maxKm));
+    const R=76, C=2*Math.PI*R;
+    const out=t=>t.left!=null&&t.left<=0;
+    const waiting=m.tiers.filter(t=>t.reached&&!t.redeemed&&!out(t)).length;
+    const stockTxt=t=>t.left==null?'':out(t)?' · <span class="soldout">หมดแล้ว</span>':` · เหลือ ${t.left} / ${t.stock}`;
+    $('me').innerHTML=`
+      <div class="hero">
+        <div class="who"><span>${esc(m.code)}</span><b>${esc(m.name)}</b>${remembered()?'<button type="button" class="forget" id="forget">ไม่ใช่ฉัน / ลืมฉันในเครื่องนี้</button>':''}</div>
+        <div class="ring">
+          <svg width="184" height="184" viewBox="0 0 184 184" aria-hidden="true">
+            <circle class="bg" cx="92" cy="92" r="${R}"/>
+            <circle class="fg" id="ringfg" cx="92" cy="92" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/>
+          </svg>
+          <div class="c"><b>${fmt(m.km)}</b><span>กิโลเมตร</span></div>
+        </div>
+        ${track(m)}
+        <p class="next">${next?`อีก <b>${fmt(next.km-m.km)} กม.</b> ถึง ${esc(next.name)}`:'<b>ครบทุกระดับแล้ว</b>'}</p>
+        <div class="stats">
+          <div><b>${m.rank||'–'}</b><span>อันดับ</span></div>
+          <div><b>${m.runs.filter(r=>r.status==='ok').length}</b><span>ครั้งที่ผ่าน</span></div>
+          <div><b>${waiting}</b><span>รางวัลรอแลก</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="group-h"><span>Badge ของฉัน</span><span>${(m.badges||[]).length+((m.badges||[]).includes('half')?1:0)} / ${ALL.length}</span></p>
+        ${collection(m.badges)}
+      </div>
+      <div>
+        <p class="group-h"><span>ของรางวัล</span></p>
+        <ul class="list">${m.tiers.map(t=>`<li class="rw${t.reached&&!t.redeemed&&!out(t)?' ready':''}">
+          <span class="k">${t.km}<small> กม.</small></span>
+          <span class="t">${esc(t.name)}<span>${esc(t.reward)}${t.redeemed?'':stockTxt(t)}</span></span>
+          ${t.redeemed?'<span class="state">แลกแล้ว ✓</span>':out(t)?'<span class="state">ของหมด</span>':t.reached?'<span class="state can">แลกได้</span>':`<span class="state">อีก ${fmt(t.km-m.km)} กม.</span>`}
+        </li>`).join('')}</ul>
+        ${waiting?`<p class="redeem"><b>มีรางวัลรอแลก ${waiting} ชิ้น</b> แสดงโค้ด ${esc(m.code)} พร้อมบัตรนิสิตหรือบัตรบุคลากรที่จุดแลกของรางวัล</p>`:''}
+        <p class="foot">ของมีจำนวนจำกัด มาแลกก่อนได้ก่อน</p>
+      </div>
+      <div>
+        <p class="group-h"><span>ผลที่ส่งแล้ว</span></p>
+        <ul class="list">${m.runs.length?m.runs.map(r=>`<li class="rw">
+          <span class="k" style="font-weight:500;font-size:14px">${esc(thDate(r.date))}</span>
+          <span class="t">${fmt(r.km)} กม. · ${r.min} นาที${r.status==='no'?`${r.reason?`<span class="why">${esc(r.reason)}</span>`:''}<a class="redo" href="${RUN_FORM}" target="_blank" rel="noopener">ส่งผลใหม่</a>`:''}</span>
+          <span class="state ${r.status}">${r.status==='ok'?'ผ่าน':r.status==='no'?'ไม่ผ่าน':'รอตรวจ'}</span>
+        </li>`).join(''):'<li class="empty">ยังไม่มีผลที่ส่งเข้ามา</li>'}</ul>
+      </div>`;
+    $('me').hidden=false; $('mehint').hidden=true;
+    const fg=$('forget'); if(fg) fg.onclick=()=>{forget();$('me').hidden=true;$('mehint').hidden=false;$('pin').value='';$('remember').checked=false;$('pin').focus();};
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=$('ringfg'); if(f) f.style.strokeDashoffset=C*(1-frac);}));
+  }
+  $('find').addEventListener('submit',e=>{
+    e.preventDefault();
+    const c=norm($('code').value);
+    $('meerr').hidden=true;
+    if(!c){$('meerr').textContent='กรอกเลขโค้ดหลัง RFE- เช่น 0012 หรือ 12';$('meerr').hidden=false;return;}
+    $('code').value=c.slice(4);
+    const pin=$('pin').value.replace(/\D/g,'');
+    if(pin.length!==4){$('meerr').textContent='กรอกเลข 4 ตัวท้ายของเบอร์โทรที่ใช้ลงทะเบียน';$('meerr').hidden=false;$('pin').focus();return;}
+    const btn=$('find').querySelector('button'); btn.disabled=true;
+    api.me(c,pin).then(m=>{
+      if(!m.found){$('me').hidden=true; if(remembered()&&remembered().c===c) forget();
+        $('meerr').textContent=m.locked?'ใส่ผิดหลายครั้งเกินไป ลองใหม่อีกครั้งใน 15 นาที':'โค้ดหรือเลขท้ายเบอร์โทรไม่ถูกต้อง ตรวจสอบกับอีเมลลงทะเบียนอีกครั้ง';
+        $('meerr').hidden=false;return;}
+      try{localStorage.setItem('rfe-code',c);
+        if($('remember').checked) localStorage.setItem(ME_KEY,JSON.stringify({c,pin})); else localStorage.removeItem(ME_KEY);}catch(_){}
+      renderMe(m);
+    }).catch(()=>{$('meerr').textContent='โหลดไม่สำเร็จ ลองใหม่อีกครั้ง';$('meerr').hidden=false;}).finally(()=>{btn.disabled=false;});
+  });
+  $('code').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'').slice(0,4);if(v!==e.target.value)e.target.value=v;if(v.length===4&&e.inputType!=='deleteContentBackward')$('pin').focus();});
+  try{const saved=localStorage.getItem('rfe-code');if(saved)$('code').value=saved.replace(/^RFE-?/i,'');}catch(_){}
+  const mine=remembered();
+  if(mine&&mine.c&&mine.pin){
+    $('code').value=mine.c.slice(4); $('pin').value=mine.pin; $('remember').checked=true;
+    if(!matchMedia('(min-width:1000px)').matches)show('me',true);
+    $('find').dispatchEvent(new Event('submit',{cancelable:true}));
+  }
+})();
+</script>
 </body>
 </html>
