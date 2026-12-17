@@ -98,6 +98,13 @@ h1 sup{font-size:.55em;vertical-align:0;position:relative;top:-.7em;margin-left:
 .actions a.sec{color:#fff;background:linear-gradient(180deg,rgb(255 255 255 / .28),rgb(255 255 255 / .10));-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .45),inset 0 1px 0 rgb(255 255 255 / .6),0 8px 20px -10px rgb(60 25 10 / .45)}
 .actions a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .demo{font-size:13px;color:var(--muted);text-align:center;margin:0}
+.kick{display:flex;align-items:center;gap:14px;background:var(--accent-soft);color:var(--fg);border-radius:20px;padding:14px 18px;margin:0}
+.kick[hidden]{display:none}
+.kick p{margin:0}
+.kick-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.45;color:var(--muted)}
+.kick-t b{font:700 17px/1.3 var(--display);color:var(--accent-text)}
+.kick-n{flex:none;text-align:center;line-height:1;color:var(--accent-text);font:700 13px var(--display)}
+.kick-n b{display:block;font:700 34px/1 var(--display);letter-spacing:-.02em;margin:2px 0}
 .seg{display:grid;grid-template-columns:1fr 1fr;border-radius:999px;padding:3px;width:min(100%,320px);align-self:center;position:sticky;top:10px;z-index:10;
   background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
   box-shadow:inset 0 0 0 .5px var(--glass-hi),inset 0 1px 0 var(--glass-hi),0 10px 28px -14px rgb(60 25 10 / .35)}
@@ -257,7 +264,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
   .home{left:24px;top:18px} .theme{left:auto;right:24px} .lang{left:auto;right:64px}
   h1{font-size:56px}
   .wrap{max-width:1120px;padding-inline:24px;padding-block:36px 48px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:32px;row-gap:24px;align-items:start}
-  .demo{grid-column:1/-1}
+  .demo,.kick{grid-column:1/-1}
   .wrap{padding-bottom:28px}
   .seg{display:none}
   #v-board,#v-me,#v-me[hidden],#v-board[hidden]{display:flex!important}
@@ -290,6 +297,10 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
 
 <div class="wrap">
   <p class="demo" id="demo" data-i18n="demo" hidden>ข้อมูลตัวอย่าง · ลองใส่โค้ด 7 และเลข 1234</p>
+  <aside class="kick" id="kick" hidden>
+    <p class="kick-t"><b data-i18n="kickH">เริ่มนับระยะ 1 ม.ค. 2570</b><span data-i18n="kickS">เปิดลงทะเบียน 21–31 ธ.ค. · นับเฉพาะผลวิ่งตั้งแต่วันที่ 1 ม.ค. เป็นต้นไป</span></p>
+    <p class="kick-n" aria-live="polite"><span id="kickPre">อีก</span><b id="kickN">–</b><span id="kickU">วัน</span></p>
+  </aside>
 
   <div class="seg" role="tablist">
     <button id="tab-board" role="tab" aria-selected="true" data-i18n="tabBoard">อันดับ</button>
@@ -367,6 +378,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
     aHome:'Go to the Student Union website smoeconku.com', aTheme:'Switch dark / light mode', aRefresh:'Reload data',
     refresh:'Refresh', submit:'Submit a run', register:'Register',
     demo:'Sample data · try code 7 and PIN 1234',
+    kickH:'Distance counts from 1 Jan 2027', kickS:'Registration 21–31 Dec · only runs on or after 1 Jan count',
     tabBoard:'Rankings', tabMe:'My distance', legend:'How to earn badges',
     lg0:'<span class="pill hot">Hot this week</span>Top 5 total distance in the last 7 days',
     lg1:'<span class="pill">10K Runner</span>10 km or more in a single run',
@@ -396,6 +408,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
       runs:'ผลที่ส่งแล้ว',min:'นาที',redo:'ส่งผลใหม่',st:{ok:'ผ่าน',no:'ไม่ผ่าน',wait:'รอตรวจ'},noRuns:'ยังไม่มีผลที่ส่งเข้ามา',
       errCode:'กรอกเลขโค้ดหลัง RFE- เช่น 0012 หรือ 12',errPin:'กรอกเลข 4 ตัวท้ายของเบอร์โทรที่ใช้ลงทะเบียน',
       locked:'ใส่ผิดหลายครั้งเกินไป ลองใหม่อีกครั้งใน 15 นาที',wrong:'โค้ดหรือเลขท้ายเบอร์โทรไม่ถูกต้อง ตรวจสอบกับอีเมลลงทะเบียนอีกครั้ง',meFail:'โหลดไม่สำเร็จ ลองใหม่อีกครั้ง',
+      pre:'อีก',days:'วัน',hrs:'ชม.',emptyPre:'<b>ยังไม่เริ่มนับระยะ</b>ลงทะเบียนไว้ก่อน แล้วเริ่มวิ่งได้ตั้งแต่ 1 ม.ค. 2570 ชื่อจะขึ้นที่นี่เมื่อผลวิ่งผ่านการตรวจ',reg:'ลงทะเบียน',
       tba:'รอประกาศ',langBtn:'EN',langAria:'Switch to English',locale:'th-TH'},
     en:{updated:'Updated',counted:'approved runs only',loadFail:'Couldn’t load data',boardFail:'Couldn’t load the rankings. Check your internet and try again.',retry:'Try again',stale:'Showing saved data (couldn’t refresh)',
       people:n=>`${n} ${n===1?'person':'people'}`,found:n=>`${n} found`,km:'kilometres',kmS:'km',noName:q=>`No one named “${q}” in the rankings`,only3:'Only the top 3 so far',
@@ -409,6 +422,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
       runs:'Submitted runs',min:'min',redo:'Resubmit',st:{ok:'Approved',no:'Rejected',wait:'Pending'},noRuns:'No runs submitted yet',
       errCode:'Enter the number after RFE-, e.g. 0012 or 12',errPin:'Enter the last 4 digits of the phone number you registered with',
       locked:'Too many wrong attempts. Try again in 15 minutes.',wrong:'Code or phone digits are incorrect. Check your registration email.',meFail:'Couldn’t load. Please try again.',
+      pre:'in',days:'days',hrs:'hrs',emptyPre:'<b>The run hasn’t started yet</b>Register now and start running on 1 Jan 2027. Your name appears here once a run is approved',reg:'Register',
       tba:'TBA',langBtn:'TH',langAria:'เปลี่ยนเป็นภาษาไทย',locale:'en-GB'}
   };
   const root=document.documentElement;
@@ -450,6 +464,17 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
   };
   const $=id=>document.getElementById(id);
   const RUN_FORM='https://forms.gle/YCZocsWPh7dhY4UA9';
+  const REG_FORM='https://forms.gle/eQRMnrabfb5fSWYo8';
+  // วันเริ่มนับระยะ (เวลาไทย) ก่อนถึงวันนี้หน้าเว็บจะโชว์แถบนับถอยหลัง หลังจากนั้นแถบหายเอง
+  const START=Date.parse('2027-01-01T00:00:00+07:00');
+  const preStart=()=>Date.now()<START;
+  function kick(){
+    const ms=START-Date.now(), el=$('kick');
+    if(ms<=0){el.hidden=true;return;}
+    const h=ms<864e5;
+    $('kickPre').textContent=L().pre; $('kickN').textContent=h?Math.ceil(ms/36e5):Math.ceil(ms/864e5); $('kickU').textContent=h?L().hrs:L().days;
+    el.hidden=false;
+  }
   // โหมดมืด/สว่าง: ค่าเริ่มต้นตามเครื่อง กดปุ่มเพื่อสลับ และจำไว้ในเครื่องนั้น
   try{const t=localStorage.getItem('rfe-theme'); if(t==='dark'||t==='light') root.dataset.theme=t;}catch(_){}
   $('theme').addEventListener('click',()=>{
@@ -542,7 +567,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
         <span class="nmcol"><span class="nmline"><b>${esc(nm(p.name))}</b>${mini(p.badges)}</span><span class="bar"><i style="width:${Math.max(3,Math.min(100,p.km/top*100)).toFixed(1)}%"></i></span></span>
         <span class="km">${fmt(p.km)}<small>${L().kmS}</small></span></li>`;
     const q=$('q').value.trim().toLowerCase();
-    if(!ranked.length){$('board').innerHTML=`<li class="start">${L().empty}<a href="${RUN_FORM}" target="_blank" rel="noopener">${L().submit}</a></li>`;$('ppl').textContent=L().people(0);return;}
+    if(!ranked.length){$('board').innerHTML=preStart()?`<li class="start">${L().emptyPre}<a href="${REG_FORM}" target="_blank" rel="noopener">${L().reg}</a></li>`:`<li class="start">${L().empty}<a href="${RUN_FORM}" target="_blank" rel="noopener">${L().submit}</a></li>`;$('ppl').textContent=L().people(0);return;}
     const list=q?ranked.filter(p=>String(p.name).toLowerCase().includes(q)||String(nm(p.name)).toLowerCase().includes(q)):ranked.slice(3,100);
     $('board').innerHTML=list.length?list.map(row).join('')
       :q?`<li class="empty">${L().noName(esc($('q').value.trim()))}</li>`:`<li class="empty">${L().only3}</li>`;
@@ -683,12 +708,12 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
   $('lang').onclick=()=>{
     lang=lang==='th'?'en':'th';
     try{localStorage.setItem('rfe-lang',lang);}catch(_){}
-    closePop(); applyStatic(); drawBoard();
+    closePop(); applyStatic(); kick(); drawBoard();
     if(lastData&&!$('me').hidden) renderMe(lastData,true);
     if(!$('meerr').hidden) $('meerr').hidden=true;
   };
 
-  applyStatic();
+  applyStatic(); kick(); setInterval(kick,60000);
   if(live) try{const c=JSON.parse(localStorage.getItem(BOARD_KEY)||'null'); if(c&&Array.isArray(c.board)) setBoard(c);}catch(_){}
   // ระหว่างโหลดข้อมูลใหม่ ให้ไอคอนรีเฟรชหมุน จะได้รู้ว่ากำลังอัปเดต
   $('refresh').classList.add('spin'); $('refresh').disabled=true;
