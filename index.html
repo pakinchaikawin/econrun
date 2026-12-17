@@ -275,6 +275,30 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
   #v-me .intro{box-shadow:none;background:var(--bg)}
   .col-h{display:block;font:700 22px var(--display);letter-spacing:-.01em;margin:0 0 -6px}
 }
+
+/* ===== preview: กลุ่ม + รางวัลใหม่ ===== */
+.grp{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:4px;background:var(--fill);border-radius:14px;padding:3px}
+.grp button{border:0;border-radius:11px;padding:8px 4px;background:transparent;color:var(--muted);font:500 14px var(--display);cursor:pointer;white-space:nowrap}
+.grp button[aria-pressed="true"]{background:var(--surface);color:var(--fg);font-weight:600;box-shadow:0 1px 3px rgb(0 0 0 / .12)}
+.gtag{font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:6px;background:var(--fill);color:var(--muted);margin-left:6px;white-space:nowrap;vertical-align:1px}
+.nmline{display:flex;align-items:center;gap:6px;min-width:0}
+.prizes{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px}
+.prizes .ph{margin:0 0 10px;display:flex;flex-direction:column;gap:2px;font:700 15px var(--display)}
+.prizes .ph span{font:400 12px var(--font);color:var(--muted)}
+.prizes ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.prizes li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;font-size:14.5px;line-height:1.3}
+.prizes li small{display:block;color:var(--muted);font-size:12px}
+.prizes .medal{width:24px;height:24px;margin:0;font-size:12px}
+.prizes .m1{background:var(--gold)} .prizes .m2{background:var(--silver)} .prizes .m3{background:var(--bronze)}
+.prizes.note{font-size:13.5px;color:var(--muted);padding:12px 16px;text-align:center}
+.legend.rwl li{grid-template-columns:92px 1fr}
+.rw .t .hrs{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-top:6px;max-width:220px}
+.hrs i{height:6px;border-radius:3px;background:var(--fill)} .hrs i.on{background:var(--accent)}
+.state.got{color:var(--ok);font-weight:600}
+a.claim{display:inline-block;background:var(--accent);color:var(--accent-ink);font:600 14px var(--display);padding:7px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.redeem a.claim{margin-top:10px}
+.track .st.sm{width:8px;height:8px;margin:-4px 0 0 -4px}
+.track .st.sm.on{box-shadow:none}
 </style>
 </head>
 <body>
@@ -310,11 +334,27 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
   <!-- Layer 1 -->
   <section class="view" id="v-board">
     <h2 class="col-h" data-i18n="tabBoard">อันดับ</h2>
+    <div class="grp" id="grp" role="group" aria-label="เลือกกลุ่ม">
+      <button type="button" data-g="all" aria-pressed="true" data-i18n="gAll">รวมทุกคน</button>
+      <button type="button" data-g="s" aria-pressed="false" data-i18n="gS">นิสิต</button>
+      <button type="button" data-g="t" aria-pressed="false" data-i18n="gT">อาจารย์/บุคลากร</button>
+    </div>
     <div class="podium" id="podium"><div class="pod p2 skc"><i class="sk" style="width:26px;height:26px;border-radius:50%"></i><i class="sk" style="width:60%;height:12px"></i><i class="sk" style="width:40%;height:22px"></i></div><div class="pod p1 skc"><i class="sk" style="width:26px;height:26px;border-radius:50%"></i><i class="sk" style="width:60%;height:12px"></i><i class="sk" style="width:40%;height:22px"></i></div><div class="pod p3 skc"><i class="sk" style="width:26px;height:26px;border-radius:50%"></i><i class="sk" style="width:60%;height:12px"></i><i class="sk" style="width:40%;height:22px"></i></div></div>
+    <div id="prizes"></div>
+    <details class="legend rwl">
+      <summary data-i18n="rwLegend">ของรางวัลมีอะไรบ้าง</summary>
+      <ul>
+        <li data-i18n="rl0"><span class="pill">ทุก 10 กม.</span>ชั่วโมงกิจกรรม 1 ชม. สูงสุด 8 ชม. (ถึง 80 กม.) เฉพาะนิสิต</li>
+        <li data-i18n="rl1"><span class="pill">35 กม.</span>ส่วนลดกางเกงสนคู่ 10%</li>
+        <li data-i18n="rl2"><span class="pill">60 กม.</span>เสื้อวิ่ง Econ Run มูลค่า 300 บาท จำกัด 100 ตัว ใครกรอกฟอร์มก่อนได้ก่อน เสื้อหมดแล้วได้ส่วนลดเสื้อ 10% แทน</li>
+        <li data-i18n="rl3"><span class="pill hot">Top 3</span>รางวัลอันดับ 1–3 แยกกัน ทั้งนิสิต และอาจารย์/บุคลากร</li>
+        <li data-i18n="rl4"><span class="pill">เร็วๆ นี้</span>อาจมีของรางวัลเพิ่มเติม ติดตามประกาศ</li>
+      </ul>
+    </details>
     <details class="legend">
       <summary data-i18n="legend">Badge ได้มาอย่างไร</summary>
       <ul>
-        <li data-i18n="lg0"><span class="pill hot">มาแรงสัปดาห์นี้</span>ระยะรวม 7 วันล่าสุด ติด 5 อันดับแรก</li>
+        <li data-i18n="lg0"><span class="pill hot">มาแรงสัปดาห์นี้</span>ระยะรวม 7 วันล่าสุด ติด 5 อันดับแรกของแต่ละกลุ่ม (นิสิต 5 คน + อาจารย์/บุคลากร 5 คน)</li>
         <li data-i18n="lg1"><span class="pill">10K Runner</span>วิ่งครั้งเดียว 10 กม. ขึ้นไป</li>
         <li data-i18n="lg2"><span class="pill">Half Marathon</span>วิ่งครั้งเดียว 21.1 กม. ขึ้นไป</li>
         <li data-i18n="lg3"><span class="pill">Consistent</span>มีผลทุกสัปดาห์ ติดกัน 3 สัปดาห์ขึ้นไป</li>
@@ -350,7 +390,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
     <ul class="intro" id="mehint">
       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="in0"><b>โค้ดอยู่ในอีเมลลงทะเบียน</b> พิมพ์แค่ตัวเลขหลัง RFE- และเลข 4 ตัวท้ายเบอร์โทรที่ใช้ลงทะเบียน</span></li>
       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="in1">ดูระยะสะสม อันดับ และผลที่ส่งแล้วว่า<b>ผ่าน รอตรวจ หรือไม่ผ่าน</b></span></li>
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span data-i18n="in2">เช็กว่าถึงระดับไหนแล้ว และมี<b>ของรางวัลรอแลก</b>หรือยัง</span></li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span data-i18n="in2">ดูชั่วโมงกิจกรรมที่ได้ และมี<b>ของรางวัลรอรับ</b>หรือยัง</span></li>
     </ul>
     <p class="err" id="meerr" hidden></p>
     <div class="me" id="me" hidden></div>
@@ -380,7 +420,13 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
     demo:'Sample data · try code 7 and PIN 1234',
     kickH:'Distance counts from 1 Jan 2027', kickS:'Registration 21–31 Dec · only runs from 1 Jan to 28 Feb 2027 count',
     tabBoard:'Rankings', tabMe:'My distance', legend:'How to earn badges',
-    lg0:'<span class="pill hot">Hot this week</span>Top 5 total distance in the last 7 days',
+    lg0:'<span class="pill hot">Hot this week</span>Top 5 distance in the last 7 days in each group (5 students + 5 staff)',
+    gAll:'Everyone',gS:'Students',gT:'Faculty/Staff',rwLegend:'What are the rewards?',
+    rl0:'<span class="pill">Every 10 km</span>1 activity hour, up to 8 hours (80 km). Students only',
+    rl1:'<span class="pill">35 km</span>10% off สนคู่ pants',
+    rl2:'<span class="pill">60 km</span>Econ Run running shirt (worth 300 THB), 100 only, first to fill in the form. After they run out: 10% off the shirt',
+    rl3:'<span class="pill hot">Top 3</span>Prizes for places 1–3, separately for students and for faculty/staff',
+    rl4:'<span class="pill">Coming</span>More rewards may be announced',
     lg1:'<span class="pill">10K Runner</span>10 km or more in a single run',
     lg2:'<span class="pill">Half Marathon</span>21.1 km or more in a single run',
     lg3:'<span class="pill">Consistent</span>A result every week for 3 weeks in a row',
@@ -392,7 +438,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
     view:'View', remember:'Remember me on this device',
     in0:'<b>Your code is in your registration email.</b> Type only the number after RFE- and the last 4 digits of the phone number you registered with',
     in1:'See your total distance, rank, and whether each run <b>passed, is pending, or was rejected</b>',
-    in2:'Check which tier you have reached and whether a <b>reward is waiting</b> for you',
+    in2:'See your activity hours and whether a <b>reward is waiting</b> for you',
   };
   const TH={}; // เก็บข้อความไทยเดิมจาก HTML ตอนโหลด
   const T={
@@ -409,6 +455,13 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
       errCode:'กรอกเลขโค้ดหลัง RFE- เช่น 0012 หรือ 12',errPin:'กรอกเลข 4 ตัวท้ายของเบอร์โทรที่ใช้ลงทะเบียน',
       locked:'ใส่ผิดหลายครั้งเกินไป ลองใหม่อีกครั้งใน 15 นาที',wrong:'โค้ดหรือเลขท้ายเบอร์โทรไม่ถูกต้อง ตรวจสอบกับอีเมลลงทะเบียนอีกครั้ง',meFail:'โหลดไม่สำเร็จ ลองใหม่อีกครั้ง',
       pre:'อีก',days:'วัน',hrs:'ชม.',left:'เหลือ',liveH:'นับระยะถึง 28 ก.พ. 2570',liveS:'วิ่งวันสุดท้าย 28 ก.พ. · ส่งผลภายใน 3 วันหลังวิ่ง',emptyPre:'<b>ยังไม่เริ่มนับระยะ</b>ลงทะเบียนไว้ก่อน แล้วเริ่มวิ่งได้ตั้งแต่ 1 ม.ค. 2570 ชื่อจะขึ้นที่นี่เมื่อผลวิ่งผ่านการตรวจ',reg:'ลงทะเบียน',
+      gName:{s:'นิสิต',t:'อาจารย์/บุคลากร'},gTag:'อ./บุคลากร',prizeH:g=>`รางวัล Top 3 · ${g}`,prizeS:'ตัดสินจากระยะเมื่อปิดรับ 28 ก.พ. · ระยะเท่ากัน ใครถึงก่อนได้อันดับดีกว่า',prizeAll:'รางวัล Top 3 แยกกันระหว่างนิสิต และอาจารย์/บุคลากร กดเลือกกลุ่มด้านบนเพื่อดู',
+      hours:'ชั่วโมงกิจกรรม',hoursS:'1 ชม. ทุก 10 กม. สูงสุด 8 ชม. · ลงให้หลังจบโครงการ',every10:'ทุก 10',hrsOf:(a,b)=>`${a} / ${b} ชม.`,
+      pants:'ส่วนลดกางเกงสนคู่ 10%',pantsS:'วิธีใช้สิทธิ์จะแจ้งภายหลัง',shirt:'เสื้อวิ่ง Econ Run',shirtS:(a,b)=>`มูลค่า 300 บาท · เหลือ ${a} / ${b} ตัว`,shirtOut:'ส่วนลดเสื้อ 10%',shirtOutS:'เสื้อ 100 ตัวหมดแล้ว ได้ส่วนลดแทน',
+      top3:g=>`รางวัล Top 3 (${g})`,top3S:r=>r?`ตอนนี้คุณอันดับ ${r} ของกลุ่ม · ตัดสิน 28 ก.พ.`:'ยังไม่มีอันดับ',inTop:'ติด Top 3',rankG:r=>`อันดับ ${r}`,
+      gotIt:'ได้สิทธิ์แล้ว',claim:'รับเสื้อ',claimed:'ส่งฟอร์มแล้ว ✓',rankIn:g=>`อันดับ (${g})`,hoursStat:'ชม. กิจกรรม',
+      shirtCall:'<b>คุณได้เสื้อวิ่ง Econ Run!</b> กรอกฟอร์มรับเสื้อเลย เสื้อมี 100 ตัว ใครกรอกก่อนได้ก่อน',claimBtn:'กรอกฟอร์มรับเสื้อ',
+      nextHr:(d,n)=>`อีก <b>${d} กม.</b> ได้ชั่วโมงกิจกรรมที่ ${n}`,nextR:(d,n)=>`อีก <b>${d} กม.</b> ได้${n}`,allDone2:'<b>ครบทุกรางวัลตามระยะแล้ว</b> ลุ้น Top 3 ต่อได้',
       tba:'รอประกาศ',langBtn:'EN',langAria:'Switch to English',locale:'th-TH'},
     en:{updated:'Updated',counted:'approved runs only',loadFail:'Couldn’t load data',boardFail:'Couldn’t load the rankings. Check your internet and try again.',retry:'Try again',stale:'Showing saved data (couldn’t refresh)',
       people:n=>`${n} ${n===1?'person':'people'}`,found:n=>`${n} found`,km:'kilometres',kmS:'km',noName:q=>`No one named “${q}” in the rankings`,only3:'Only the top 3 so far',
@@ -423,6 +476,13 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
       errCode:'Enter the number after RFE-, e.g. 0012 or 12',errPin:'Enter the last 4 digits of the phone number you registered with',
       locked:'Too many wrong attempts. Try again in 15 minutes.',wrong:'Code or phone digits are incorrect. Check your registration email.',meFail:'Couldn’t load. Please try again.',
       pre:'in',days:'days',hrs:'hrs',left:'',liveH:'Counting until 28 Feb 2027',liveS:'Last running day 28 Feb · submit within 3 days of your run',emptyPre:'<b>The run hasn’t started yet</b>Register now and start running on 1 Jan 2027. Your name appears here once a run is approved',reg:'Register',
+      gName:{s:'Students',t:'Faculty/Staff'},gTag:'Staff',prizeH:g=>`Top 3 prizes · ${g}`,prizeS:'Decided by distance at close on 28 Feb · ties go to whoever got there first',prizeAll:'Top 3 prizes are separate for students and for faculty/staff. Pick a group above to see them.',
+      hours:'Activity hours',hoursS:'1 hr per 10 km, up to 8 hrs · credited after the event',every10:'Every 10',hrsOf:(a,b)=>`${a} / ${b} hrs`,
+      pants:'10% off สนคู่ pants',pantsS:'How to use it will be announced',shirt:'Econ Run running shirt',shirtS:(a,b)=>`Worth 300 THB · ${a} / ${b} left`,shirtOut:'10% off the shirt',shirtOutS:'All 100 shirts are gone, you get a discount instead',
+      top3:g=>`Top 3 prizes (${g})`,top3S:r=>r?`You are #${r} in your group · decided 28 Feb`:'No rank yet',inTop:'In the Top 3',rankG:r=>`#${r}`,
+      gotIt:'Unlocked',claim:'Claim',claimed:'Form sent ✓',rankIn:g=>`Rank (${g})`,hoursStat:'Activity hrs',
+      shirtCall:'<b>You earned the Econ Run shirt!</b> Fill in the claim form now. 100 shirts only, first come first served',claimBtn:'Fill in the claim form',
+      nextHr:(d,n)=>`<b>${d} km</b> to activity hour ${n}`,nextR:(d,n)=>`<b>${d} km</b> to ${n}`,allDone2:'<b>All distance rewards unlocked.</b> Keep going for the Top 3',
       tba:'TBA',langBtn:'TH',langAria:'เปลี่ยนเป็นภาษาไทย',locale:'en-GB'}
   };
   const root=document.documentElement;
@@ -447,14 +507,19 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
     const names=['ต้นกล้า','มายด์','ภูมิ','แพรว','อ.วีระ','บอส','ฝน','พี่นิด','กาย','ปลื้ม','อ.สุดา','ไอซ์','ข้าวหอม','พี่โอ๋','ซัน','ออม','นนท์','ใบเตย'];
     const kms=[118.4,96.2,88,72.5,64.1,61,55.3,48.2,41,37.5,33.3,28.9,22.4,18,12.6,9.8,5.2,3];
     const people=names.map((n,i)=>({id:'RFE-'+String(i+1).padStart(4,'0'),name:n,km:kms[(i*7)%18]}));
+    const staff=['อ.วีระ','พี่นิด','อ.สุดา','พี่โอ๋','ใบเตย'];
+    people.forEach(p=>p.group=staff.includes(p.name)?'t':'s');
     people.sort((a,b)=>b.km-a.km); people.forEach((p,i)=>p.rank=i+1);
     const bd=i=>[[0,3,9].includes(i)?'hot':null,[0,4].includes(i)?'half':[1,2,3,5,7,9].includes(i)?'10k':null,[2,5].includes(i)?'speed':null,[0,1,6,8,12].includes(i)?'consistent':null,[0,1].includes(i)?'club':null].filter(Boolean);
     people.forEach((p,i)=>p.badges=bd(i));
     return {
-      getLeaderboard:()=>({updated:new Date().toISOString(),participants:24,board:people.map(p=>({rank:p.rank,name:p.name,km:p.km,badges:p.badges}))}),
+      getLeaderboard:()=>({updated:new Date().toISOString(),participants:24,board:people.map(p=>({rank:p.rank,name:p.name,km:p.km,badges:p.badges,group:p.group}))}),
       lookup:(c,pin)=>{const p=people.find(x=>x.id===c); if(!p||pin!=='1234') return {found:false};
-        return {found:true,code:c,name:p.name,km:p.km,badges:p.badges,rank:p.rank,of:people.length,
-          tiers:TIERS_DEMO.map((t,i)=>({...t,reached:p.km>=t.km,redeemed:p.km>=t.km&&i===0,stock:[200,120,80,30][i],left:[143,0,21,9][i]})),
+        const same=people.filter(x=>x.group===p.group);
+        return {found:true,code:c,name:p.name,km:p.km,badges:p.badges,rank:p.rank,group:p.group,groupRank:same.indexOf(p)+1,of:people.length,
+          hours:p.group==='s'?Math.min(8,Math.floor(p.km/10)):null,
+          shirt:{km:60,stock:100,left:/[?&]out=1/.test(location.search)?0:37,claimed:false},
+          pants:{km:35},
           runs:[{date:'2026-10-14',km:5.2,min:33,status:'wait',reason:''},{date:'2026-10-12',km:10,min:24,status:'no',reason:'ภาพเป็นกิจกรรมปั่นจักรยาน'},{date:'2026-10-10',km:8.4,min:52,status:'ok',reason:''},{date:'2026-10-07',km:6,min:39,status:'ok',reason:''}]};}
     };
   })();
@@ -548,7 +613,17 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
   $('tab-board').onclick=()=>show('board'); $('tab-me').onclick=()=>show('me');
 
   // ===== Layer 1: อันดับรวม =====
-  let boardData=null, ranked=[], boardErr=false, staleErr=false;
+  let boardData=null, ranked=[], boardErr=false, staleErr=false, grp='all';
+  // เลือกกลุ่ม: รวม / นิสิต / อาจารย์+บุคลากร (จำไว้ในเครื่อง) อันดับนับใหม่ในกลุ่ม
+  try{const g=localStorage.getItem('rfe-grp'); if(g==='s'||g==='t') grp=g;}catch(_){}
+  const view=()=>grp==='all'?ranked:ranked.filter(p=>p.group===grp).map((p,i)=>({...p,r:i+1}));
+  const PRIZES=[{name:'AMAZFIT Helio Strap',sub:{th:'สายรัดสุขภาพอัจฉริยะ',en:'Smart health band'}},{name:'SoundPEATS C30',sub:{th:'หูฟังไร้สาย',en:'Wireless earbuds'}},{name:'JisuLife รุ่น 9',sub:{th:'พัดลมมือถือ',en:'Handheld fan'}}];
+  function drawGrp(){
+    document.querySelectorAll('#grp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===grp));
+    $('prizes').innerHTML=grp==='all'?`<div class="prizes note">${L().prizeAll}</div>`
+      :`<div class="prizes"><p class="ph">${L().prizeH(L().gName[grp])}<span>${L().prizeS}</span></p><ol>${PRIZES.map((x,i)=>`<li><span class="medal m${i+1}">${i+1}</span><span>${esc(x.name)}<small>${x.sub[lang]}</small></span></li>`).join('')}</ol></div>`;
+  }
+  $('grp').addEventListener('click',e=>{const b=e.target.closest('button[data-g]'); if(!b) return; grp=b.dataset.g; try{localStorage.setItem('rfe-grp',grp);}catch(_){} closePop(); drawBoard();});
   function drawHead(){
     if(boardErr){$('updated').textContent=L().loadFail;return;}
     if(!boardData) return;
@@ -560,20 +635,23 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
       $('board').innerHTML=`<li class="empty">${L().boardFail}<br><button type="button" class="retry" id="retry">${L().retry}</button></li>`;
       $('retry').onclick=()=>refresh();return;}
     if(!boardData) return;
-    const pod=ranked.slice(0,3);
+    drawGrp();
+    const R=view();
+    const pod=R.slice(0,3);
     const card=(p,cls)=>p?`<div class="pod ${cls}"><div class="medal">${p.r}</div><div class="nm">${esc(nm(p.name))}</div>
       <div class="v">${fmt(p.km)}</div><div class="u">${L().km}</div>${badges(p.badges,true)}</div>`:'<div></div>';
     $('podium').innerHTML=pod.length?card(pod[1],'p2')+card(pod[0],'p1')+card(pod[2],'p3'):'';
-    const top=ranked.length?ranked[0].km||1:1;
+    const top=R.length?R[0].km||1:1;
     const row=p=>`<li><span class="rk">${p.r}</span>
-        <span class="nmcol"><span class="nmline"><b>${esc(nm(p.name))}</b>${mini(p.badges)}</span><span class="bar"><i style="width:${Math.max(3,Math.min(100,p.km/top*100)).toFixed(1)}%"></i></span></span>
+        <span class="nmcol"><span class="nmline"><b>${esc(nm(p.name))}</b>${grp==='all'&&p.group==='t'?`<span class="gtag">${L().gTag}</span>`:''}${mini(p.badges)}</span><span class="bar"><i style="width:${Math.max(3,Math.min(100,p.km/top*100)).toFixed(1)}%"></i></span></span>
         <span class="km">${fmt(p.km)}<small>${L().kmS}</small></span></li>`;
     const q=$('q').value.trim().toLowerCase();
-    if(!ranked.length){$('board').innerHTML=preStart()?`<li class="start">${L().emptyPre}<a href="${REG_FORM}" target="_blank" rel="noopener">${L().reg}</a></li>`:`<li class="start">${L().empty}<a href="${RUN_FORM}" target="_blank" rel="noopener">${L().submit}</a></li>`;$('ppl').textContent=L().people(0);return;}
-    const list=q?ranked.filter(p=>String(p.name).toLowerCase().includes(q)||String(nm(p.name)).toLowerCase().includes(q)):ranked.slice(3,100);
+    if(!R.length){$('board').innerHTML=preStart()?`<li class="start">${L().emptyPre}<a href="${REG_FORM}" target="_blank" rel="noopener">${L().reg}</a></li>`:`<li class="start">${L().empty}<a href="${RUN_FORM}" target="_blank" rel="noopener">${L().submit}</a></li>`;$('ppl').textContent=L().people(0);return;}
+    const list=q?R.filter(p=>String(p.name).toLowerCase().includes(q)||String(nm(p.name)).toLowerCase().includes(q)):R.slice(3,100);
     $('board').innerHTML=list.length?list.map(row).join('')
       :q?`<li class="empty">${L().noName(esc($('q').value.trim()))}</li>`:`<li class="empty">${L().only3}</li>`;
-    $('ppl').textContent=q?L().found(list.length):L().people(boardData.board.length);
+    $('ppl').textContent=q?L().found(list.length):L().people(R.length);
+    document.querySelector('[data-i18n="allRanks"]').textContent=grp==='all'?(lang==='en'?'All rankings':'อันดับทั้งหมด'):(lang==='en'?'Rankings · ':'อันดับ')+L().gName[grp];
   }
   $('q').addEventListener('input',()=>{closePop();drawBoard();});
   // จำอันดับล่าสุดไว้ในเครื่อง: เปิดครั้งหน้าแสดงได้ทันที แล้วค่อยอัปเดตเบื้องหลัง
@@ -581,7 +659,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
   function setBoard(d){
     boardData=d; boardErr=false;
     let rank=0,prev=null;
-    ranked=d.board.map((p,i)=>{if(p.km!==prev){rank=i+1;prev=p.km;}return {...p,r:rank};});
+    ranked=d.board.map((p,i)=>({...p,r:i+1})); // เรียงมาจาก server แล้ว (ระยะเท่ากัน ใครถึงก่อนอยู่ก่อน)
     $('board').removeAttribute('aria-busy');
     drawBoard();
   }
@@ -614,18 +692,25 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
   const forget=()=>{try{localStorage.removeItem(ME_KEY);}catch(_){} };
   let lastMe=null, lastData=null; // ผลล่าสุดที่เปิดดูอยู่ (ใช้ตอนรีเฟรช / สลับภาษา)
   // เส้นระดับ 10/30/60/100 กม. (ตำแหน่งตามระยะจริง)
-  const track=m=>{const max=m.tiers[m.tiers.length-1]?.km||100;const pct=Math.min(100,m.km/max*100);
-    return `<div class="track" role="img" aria-label="${L().of(fmt(m.km),max)}"><div class="ln"><i style="width:${pct.toFixed(1)}%"></i>${m.tiers.map((t,i)=>`<span class="st ${t.reached?'on':''} ${i===m.tiers.length-1?'end':''}" style="left:${(t.km/max*100).toFixed(1)}%" title="${esc(t.name)}"><span>${t.km}${i===m.tiers.length-1?' '+L().kmS:''}</span></span>`).join('')}</div></div>`;};
+  // เส้น 0–80 กม.: จุดเล็กทุก 10 กม. (ชั่วโมงกิจกรรม) จุดใหญ่ที่ 35 และ 60 (รางวัล)
+  const MAXKM=80;
+  const track=m=>{const pct=Math.min(100,m.km/MAXKM*100);
+    const stops=[10,20,30,35,40,50,60,70,80];
+    return `<div class="track" role="img" aria-label="${L().of(fmt(m.km),MAXKM)}"><div class="ln"><i style="width:${pct.toFixed(1)}%"></i>${stops.map(k=>{const big=k===35||k===60||k===80;
+      return `<span class="st ${m.km>=k?'on':''} ${big?'':'sm'}" style="left:${(k/MAXKM*100).toFixed(1)}%">${big?`<span>${k}${k===80?' '+L().kmS:''}</span>`:''}</span>`;}).join('')}</div></div>`;};
   function renderMe(m,noAnim){
     lastData=m;
     const l=L();
-    const next=m.tiers.find(t=>!t.reached);
-    // วงแหวนนับจากระยะเป้าสูงสุด (100 กม.) ให้ตรงกับเส้นระดับด้านล่าง
-    const maxKm=m.tiers[m.tiers.length-1]?.km||100; const frac=Math.max(0,Math.min(1,m.km/maxKm));
+    const stu=m.group==='s', gn=l.gName[m.group]||'';
+    const sh=m.shirt, shOut=sh.left<=0, shGot=m.km>=sh.km, pGot=m.km>=m.pants.km;
+    // รางวัลถัดไป: ชั่วโมงกิจกรรมถัดไป (นิสิต) หรือ 35 / 60 กม.
+    const goals=[...(stu?[10,20,30,40,50,60,70,80].map(k=>({k,hr:k/10})):[]),{k:35,n:l.pants},{k:60,n:shOut?l.shirtOut:l.shirt}].filter(g=>g.k>m.km).sort((a,b)=>a.k-b.k||(a.hr?1:-1));
+    const nx=goals[0];
+    const nextTxt=!nx?l.allDone2:nx.hr?l.nextHr(fmt(nx.k-m.km),nx.hr):l.nextR(fmt(nx.k-m.km),nx.n);
+    const frac=Math.max(0,Math.min(1,m.km/MAXKM));
     const R=76, C=2*Math.PI*R;
-    const out=t=>t.left!=null&&t.left<=0;
-    const waiting=m.tiers.filter(t=>t.reached&&!t.redeemed&&!out(t)).length;
-    const stockTxt=t=>t.left==null?'':out(t)?` · <span class="soldout">${l.soldout}</span>`:` · ${l.left(t.left,t.stock)}`;
+    const canClaim=shGot&&!shOut&&!sh.claimed;
+    const SHIRT_FORM='https://docs.google.com/forms/d/e/1FAIpQLSfJ0AWFBlI117Y_a9mSB5jJ4jUvvUYoP5hQu_vwpOuHFeCXsQ/viewform';
     const mineSaved=remembered()&&remembered().c===m.code;
     $('me').innerHTML=`
       <div class="hero">
@@ -639,11 +724,11 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
           <div class="c"><b>${fmt(m.km)}</b><span>${l.km}</span></div>
         </div>
         ${track(m)}
-        <p class="next">${next?l.next(fmt(next.km-m.km),esc(next.name)):l.allDone}</p>
+        <p class="next">${nextTxt}</p>
         <div class="stats">
-          <div><b>${m.rank||'–'}</b><span>${l.rank}</span></div>
+          <div><b>${m.groupRank||'–'}</b><span>${l.rankIn(gn)}</span></div>
           <div><b>${m.runs.filter(r=>r.status==='ok').length}</b><span>${l.passed}</span></div>
-          <div><b>${waiting}</b><span>${l.waiting}</span></div>
+          ${stu?`<div><b>${m.hours}</b><span>${l.hoursStat}</span></div>`:`<div><b>${m.rank||'–'}</b><span>${l.rankIn(L().gName.all||(lang==='en'?'All':'รวม'))}</span></div>`}
         </div>
       </div>
       <div>
@@ -652,13 +737,21 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
       </div>
       <div>
         <p class="group-h"><span>${l.rewards}</span></p>
-        <ul class="list">${m.tiers.map(t=>`<li class="rw${t.reached&&!t.redeemed&&!out(t)?' ready':''}">
-          <span class="k">${t.km}<small> ${l.kmS}</small></span>
-          <span class="t">${esc(t.name)}<span>${esc(rw(t.reward))}${t.redeemed?'':stockTxt(t)}</span></span>
-          ${t.redeemed?`<span class="state">${l.redeemed}</span>`:out(t)?`<span class="state">${l.out}</span>`:t.reached?`<span class="state can">${l.can}</span>`:`<span class="state">${l.more(fmt(t.km-m.km))}</span>`}
-        </li>`).join('')}</ul>
-        ${waiting?`<p class="redeem">${l.redeem(waiting,esc(m.code))}</p>`:''}
-        <p class="foot">${l.limited}</p>
+        <ul class="list">
+          ${stu?`<li class="rw"><span class="k">${l.every10}<small> ${l.kmS}</small></span>
+            <span class="t">${l.hours}<span>${l.hoursS}</span><span class="hrs">${[1,2,3,4,5,6,7,8].map(i=>`<i class="${i<=m.hours?'on':''}"></i>`).join('')}</span></span>
+            <span class="state ${m.hours?'got':''}">${l.hrsOf(m.hours,8)}</span></li>`:''}
+          <li class="rw${pGot?' ready':''}"><span class="k">35<small> ${l.kmS}</small></span>
+            <span class="t">${l.pants}<span>${l.pantsS}</span></span>
+            ${pGot?`<span class="state got">${l.gotIt}</span>`:`<span class="state">${l.more(fmt(35-m.km))}</span>`}</li>
+          <li class="rw${canClaim?' ready':''}"><span class="k">60<small> ${l.kmS}</small></span>
+            <span class="t">${shOut?l.shirtOut:l.shirt}<span>${shOut?l.shirtOutS:l.shirtS(sh.left,sh.stock)}</span></span>
+            ${sh.claimed?`<span class="state got">${l.claimed}</span>`:canClaim?`<a class="claim" href="${SHIRT_FORM}" target="_blank" rel="noopener">${l.claim}</a>`:shGot?`<span class="state got">${l.gotIt}</span>`:`<span class="state">${l.more(fmt(60-m.km))}</span>`}</li>
+          <li class="rw"><span class="k">Top<small> 3</small></span>
+            <span class="t">${l.top3(gn)}<span>${l.top3S(m.groupRank)}</span></span>
+            <span class="state ${m.groupRank&&m.groupRank<=3?'got':''}">${m.groupRank&&m.groupRank<=3?l.inTop:m.groupRank?l.rankG(m.groupRank):''}</span></li>
+        </ul>
+        ${canClaim?`<p class="redeem">${l.shirtCall}<br><a class="claim" href="${SHIRT_FORM}" target="_blank" rel="noopener">${l.claimBtn}</a></p>`:''}
       </div>
       <div>
         <p class="group-h"><span>${l.runs}</span></p>
