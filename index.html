@@ -298,7 +298,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
 <div class="wrap">
   <p class="demo" id="demo" data-i18n="demo" hidden>ข้อมูลตัวอย่าง · ลองใส่โค้ด 7 และเลข 1234</p>
   <aside class="kick" id="kick" hidden>
-    <p class="kick-t"><b data-i18n="kickH">เริ่มนับระยะ 1 ม.ค. 2570</b><span data-i18n="kickS">เปิดลงทะเบียน 21–31 ธ.ค. · นับเฉพาะผลวิ่งตั้งแต่วันที่ 1 ม.ค. เป็นต้นไป</span></p>
+    <p class="kick-t"><b id="kickH" data-i18n="kickH">เริ่มนับระยะ 1 ม.ค. 2570</b><span id="kickS" data-i18n="kickS">เปิดลงทะเบียน 21–31 ธ.ค. · นับระยะเฉพาะที่วิ่ง 1 ม.ค. – 28 ก.พ. 2570</span></p>
     <p class="kick-n" aria-live="polite"><span id="kickPre">อีก</span><b id="kickN">–</b><span id="kickU">วัน</span></p>
   </aside>
 
@@ -378,7 +378,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
     aHome:'Go to the Student Union website smoeconku.com', aTheme:'Switch dark / light mode', aRefresh:'Reload data',
     refresh:'Refresh', submit:'Submit a run', register:'Register',
     demo:'Sample data · try code 7 and PIN 1234',
-    kickH:'Distance counts from 1 Jan 2027', kickS:'Registration 21–31 Dec · only runs on or after 1 Jan count',
+    kickH:'Distance counts from 1 Jan 2027', kickS:'Registration 21–31 Dec · only runs from 1 Jan to 28 Feb 2027 count',
     tabBoard:'Rankings', tabMe:'My distance', legend:'How to earn badges',
     lg0:'<span class="pill hot">Hot this week</span>Top 5 total distance in the last 7 days',
     lg1:'<span class="pill">10K Runner</span>10 km or more in a single run',
@@ -408,7 +408,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
       runs:'ผลที่ส่งแล้ว',min:'นาที',redo:'ส่งผลใหม่',st:{ok:'ผ่าน',no:'ไม่ผ่าน',wait:'รอตรวจ'},noRuns:'ยังไม่มีผลที่ส่งเข้ามา',
       errCode:'กรอกเลขโค้ดหลัง RFE- เช่น 0012 หรือ 12',errPin:'กรอกเลข 4 ตัวท้ายของเบอร์โทรที่ใช้ลงทะเบียน',
       locked:'ใส่ผิดหลายครั้งเกินไป ลองใหม่อีกครั้งใน 15 นาที',wrong:'โค้ดหรือเลขท้ายเบอร์โทรไม่ถูกต้อง ตรวจสอบกับอีเมลลงทะเบียนอีกครั้ง',meFail:'โหลดไม่สำเร็จ ลองใหม่อีกครั้ง',
-      pre:'อีก',days:'วัน',hrs:'ชม.',emptyPre:'<b>ยังไม่เริ่มนับระยะ</b>ลงทะเบียนไว้ก่อน แล้วเริ่มวิ่งได้ตั้งแต่ 1 ม.ค. 2570 ชื่อจะขึ้นที่นี่เมื่อผลวิ่งผ่านการตรวจ',reg:'ลงทะเบียน',
+      pre:'อีก',days:'วัน',hrs:'ชม.',left:'เหลือ',liveH:'นับระยะถึง 28 ก.พ. 2570',liveS:'วิ่งวันสุดท้าย 28 ก.พ. · ส่งผลภายใน 3 วันหลังวิ่ง',emptyPre:'<b>ยังไม่เริ่มนับระยะ</b>ลงทะเบียนไว้ก่อน แล้วเริ่มวิ่งได้ตั้งแต่ 1 ม.ค. 2570 ชื่อจะขึ้นที่นี่เมื่อผลวิ่งผ่านการตรวจ',reg:'ลงทะเบียน',
       tba:'รอประกาศ',langBtn:'EN',langAria:'Switch to English',locale:'th-TH'},
     en:{updated:'Updated',counted:'approved runs only',loadFail:'Couldn’t load data',boardFail:'Couldn’t load the rankings. Check your internet and try again.',retry:'Try again',stale:'Showing saved data (couldn’t refresh)',
       people:n=>`${n} ${n===1?'person':'people'}`,found:n=>`${n} found`,km:'kilometres',kmS:'km',noName:q=>`No one named “${q}” in the rankings`,only3:'Only the top 3 so far',
@@ -422,7 +422,7 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
       runs:'Submitted runs',min:'min',redo:'Resubmit',st:{ok:'Approved',no:'Rejected',wait:'Pending'},noRuns:'No runs submitted yet',
       errCode:'Enter the number after RFE-, e.g. 0012 or 12',errPin:'Enter the last 4 digits of the phone number you registered with',
       locked:'Too many wrong attempts. Try again in 15 minutes.',wrong:'Code or phone digits are incorrect. Check your registration email.',meFail:'Couldn’t load. Please try again.',
-      pre:'in',days:'days',hrs:'hrs',emptyPre:'<b>The run hasn’t started yet</b>Register now and start running on 1 Jan 2027. Your name appears here once a run is approved',reg:'Register',
+      pre:'in',days:'days',hrs:'hrs',left:'',liveH:'Counting until 28 Feb 2027',liveS:'Last running day 28 Feb · submit within 3 days of your run',emptyPre:'<b>The run hasn’t started yet</b>Register now and start running on 1 Jan 2027. Your name appears here once a run is approved',reg:'Register',
       tba:'TBA',langBtn:'TH',langAria:'เปลี่ยนเป็นภาษาไทย',locale:'en-GB'}
   };
   const root=document.documentElement;
@@ -467,12 +467,14 @@ form.search button{flex:none;min-height:46px;border:0;border-radius:999px;backgr
   const REG_FORM='https://forms.gle/eQRMnrabfb5fSWYo8';
   // วันเริ่มนับระยะ (เวลาไทย) ก่อนถึงวันนี้หน้าเว็บจะโชว์แถบนับถอยหลัง หลังจากนั้นแถบหายเอง
   const START=Date.parse('2027-01-01T00:00:00+07:00');
+  const END=Date.parse('2027-03-01T00:00:00+07:00'); // หลังวันวิ่งวันสุดท้าย 28 ก.พ.
   const preStart=()=>Date.now()<START;
   function kick(){
-    const ms=START-Date.now(), el=$('kick');
-    if(ms<=0){el.hidden=true;return;}
-    const h=ms<864e5;
-    $('kickPre').textContent=L().pre; $('kickN').textContent=h?Math.ceil(ms/36e5):Math.ceil(ms/864e5); $('kickU').textContent=h?L().hrs:L().days;
+    const now=Date.now(), el=$('kick'), live=now>=START;
+    if(now>=END){el.hidden=true;return;}
+    const ms=(live?END:START)-now, h=ms<864e5;
+    if(live){$('kickH').textContent=L().liveH; $('kickS').textContent=L().liveS;}
+    $('kickPre').textContent=live?L().left:L().pre; $('kickN').textContent=h?Math.ceil(ms/36e5):Math.ceil(ms/864e5); $('kickU').textContent=h?L().hrs:L().days;
     el.hidden=false;
   }
   // โหมดมืด/สว่าง: ค่าเริ่มต้นตามเครื่อง กดปุ่มเพื่อสลับ และจำไว้ในเครื่องนั้น
