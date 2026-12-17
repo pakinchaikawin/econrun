@@ -299,6 +299,36 @@ a.claim{display:inline-block;background:var(--accent);color:var(--accent-ink);fo
 .redeem a.claim{margin-top:10px}
 .track .st.sm{width:8px;height:8px;margin:-4px 0 0 -4px}
 .track .st.sm.on{box-shadow:none}
+/* ก่อนเริ่มกิจกรรม: แสดงแค่หน้ารอ (เปิดดูของจริงด้วย ?preview=1) */
+html.gated .wrap,html.gated .actions,html.gated .sub{display:none!important}
+.gatewrap[hidden]{display:none}
+.gatewrap{max-width:560px;margin:24px auto 8px;padding:0 16px;display:flex;flex-direction:column;gap:14px}
+.gate,.gate-c{background:var(--surface);border-radius:24px;box-shadow:var(--shadow)}
+.gate{padding:30px 22px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.gate p{margin:0}
+.gate-k{font:600 14px var(--display);color:var(--muted);letter-spacing:.02em}
+.gate-h{margin:0;font:700 clamp(30px,8vw,42px)/1.15 var(--display);letter-spacing:-.02em;color:var(--accent-text)}
+.gate-n{margin:6px 0 8px!important;font:600 15px var(--display);color:var(--muted);display:flex;align-items:baseline;gap:8px}
+.gate-n b{font:700 52px/1 var(--display);letter-spacing:-.03em;color:var(--fg)}
+.gate-s{font-size:14.5px;color:var(--fg);line-height:1.6;max-width:400px}
+.gate-d{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:400px;margin:12px 0 0}
+.gate-d div{background:var(--accent-soft);border-radius:14px;padding:10px 8px}
+.gate-d dt{font-size:12px;color:var(--muted)} .gate-d dd{margin:2px 0 0;font:700 15px var(--display);color:var(--accent-text)}
+.gate-b{margin-top:16px;display:inline-block;background:var(--accent);color:var(--accent-ink);font:600 17px var(--display);padding:13px 34px;border-radius:999px;text-decoration:none}
+.gate-b.off{background:var(--fill);color:var(--muted);pointer-events:none}
+.gate-f{font-size:12.5px;color:var(--muted);margin-top:6px!important}
+.gate-c{padding:18px 20px}
+.gate-c h3{margin:0 0 10px;font:700 16px var(--display)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:14px;line-height:1.5;color:var(--muted)}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 13px/26px var(--display);text-align:center;grid-row:span 2}
+.steps li b{display:block;color:var(--fg);font-weight:600}
+.rwt{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.rwt li{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:center;padding:9px 0;font-size:14px;line-height:1.45;border-top:.5px solid var(--line)}
+.rwt li:first-child{border-top:0;padding-top:0}
+.rwt span{justify-self:start;font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);white-space:nowrap}
+.rwt span.hot{background:var(--accent);color:var(--accent-ink)}
+.gate-note{text-align:center;font-size:13px;color:var(--muted);margin:2px 0 0}
 </style>
 </head>
 <body>
@@ -318,6 +348,38 @@ a.claim{display:inline-block;background:var(--accent);color:var(--accent-ink);fo
     </nav>
   </div>
 </header>
+
+<div class="gatewrap" id="gate" hidden>
+  <section class="gate">
+    <p class="gate-k" data-i18n="gateK">ออกสตาร์ตพร้อมกัน</p>
+    <h2 class="gate-h" data-i18n="gateH">1 มกราคม 2570</h2>
+    <p class="gate-n"><span id="gatePre">อีก</span><b id="gateN">–</b><span id="gateU">วัน</span></p>
+    <dl class="gate-d">
+      <div><dt data-i18n="gd0">ลงทะเบียน</dt><dd data-i18n="gd0v">วันนี้ – 31 ธ.ค. 2569</dd></div>
+      <div><dt data-i18n="gd1">นับระยะ</dt><dd data-i18n="gd1v">1 ม.ค. – 28 ก.พ. 2570</dd></div>
+    </dl>
+    <a class="gate-b" id="gateReg" href="https://forms.gle/eQRMnrabfb5fSWYo8" target="_blank" rel="noopener" data-i18n="gateReg">ลงทะเบียนเลย</a>
+    <p class="gate-f" id="gateF" data-i18n="gateF">ลงทะเบียนฟรี · ได้รับโค้ด RFE ทางอีเมลทันที</p>
+  </section>
+  <section class="gate-c">
+    <h3 data-i18n="howH">ร่วมกิจกรรมยังไง</h3>
+    <ol class="steps">
+      <li data-i18n="st0"><b>ลงทะเบียน</b>กรอกฟอร์มภายใน 31 ธ.ค. แล้วรับโค้ด RFE ทางอีเมล</li>
+      <li data-i18n="st1"><b>ออกไปวิ่งหรือเดิน</b>ที่ไหนก็ได้ บันทึกด้วยแอปหรือนาฬิกาที่ใช้อยู่</li>
+      <li data-i18n="st2"><b>ส่งผล</b>แนบภาพหน้าจอผลวิ่งภายใน 3 วัน ทีมงานตรวจแล้วระยะจะขึ้นกระดาน</li>
+    </ol>
+  </section>
+  <section class="gate-c">
+    <h3 data-i18n="rwH">ของรางวัล</h3>
+    <ul class="rwt">
+      <li data-i18n="rt0"><span>ทุก 10 กม.</span>ชั่วโมงกิจกรรม 1 ชม. สูงสุด 8 ชม. (นิสิต)</li>
+      <li data-i18n="rt1"><span>35 กม.</span>ส่วนลดกางเกงสนคู่ 10%</li>
+      <li data-i18n="rt2"><span>60 กม.</span>เสื้อวิ่ง Econ Run มูลค่า 300 บาท 100 ตัวแรก</li>
+      <li data-i18n="rt3"><span class="hot">Top 3</span>สายรัด AMAZFIT, หูฟัง SoundPEATS, พัดลม JisuLife แยกนิสิต และอาจารย์/บุคลากร</li>
+    </ul>
+  </section>
+  <p class="gate-note" data-i18n="gateNote">กระดานอันดับและหน้า “ระยะของฉัน” จะเปิด 1 ม.ค. 2570 เวลา 00:00 น.</p>
+</div>
 
 <div class="wrap">
   <p class="demo" id="demo" data-i18n="demo" hidden>ข้อมูลตัวอย่าง · ลองใส่โค้ด 7 และเลข 1234</p>
@@ -418,6 +480,13 @@ a.claim{display:inline-block;background:var(--accent);color:var(--accent-ink);fo
     aHome:'Go to the Student Union website smoeconku.com', aTheme:'Switch dark / light mode', aRefresh:'Reload data',
     refresh:'Refresh', submit:'Submit a run', register:'Register',
     demo:'Sample data · try code 7 and PIN 1234',
+    gateK:'We all start on', gateH:'1 January 2027', gateS:'Run or walk anywhere, any time, for two months. Open to students, faculty and staff of the Faculty of Economics, Kasetsart University.',
+    gd0:'Registration', gd0v:'Now – 31 Dec 2026', gd1:'Distance counts', gd1v:'1 Jan – 28 Feb 2027', gateReg:'Register now', gateF:'Free · your RFE code arrives by email right away',
+    howH:'How to join', st0:'<b>Register</b>Fill in the form by 31 Dec and get your RFE code by email',
+    st1:'<b>Run or walk</b>Anywhere you like, tracked with the app or watch you already use', st2:'<b>Submit</b>Attach a screenshot within 3 days. Once the team approves it, your distance goes on the board',
+    rwH:'Rewards', rt0:'<span>Every 10 km</span>1 activity hour, up to 8 (students)', rt1:'<span>35 km</span>10% off สนคู่ pants',
+    rt2:'<span>60 km</span>Econ Run shirt worth 300 THB, first 100', rt3:'<span class="hot">Top 3</span>AMAZFIT band, SoundPEATS earbuds, JisuLife fan, separately for students and for faculty/staff',
+    gateNote:'Rankings and “My distance” open on 1 Jan 2027 at 00:00 (Thai time)', regSoon:'Registration opens 21 Dec', regClosed:'Registration closed',
     kickH:'Distance counts from 1 Jan 2027', kickS:'Registration 21–31 Dec · only runs from 1 Jan to 28 Feb 2027 count',
     tabBoard:'Rankings', tabMe:'My distance', legend:'How to earn badges',
     lg0:'<span class="pill hot">Hot this week</span>Top 5 distance in the last 7 days in each group (5 students + 5 staff)',
@@ -803,12 +872,20 @@ a.claim{display:inline-block;background:var(--accent);color:var(--accent-ink);fo
   $('lang').onclick=()=>{
     lang=lang==='th'?'en':'th';
     try{localStorage.setItem('rfe-lang',lang);}catch(_){}
-    closePop(); applyStatic(); kick(); drawBoard();
+    closePop(); applyStatic(); kick(); if(window._gate) _gate(); drawBoard();
     if(lastData&&!$('me').hidden) renderMe(lastData,true);
     if(!$('meerr').hidden) $('meerr').hidden=true;
   };
 
   applyStatic(); kick(); setInterval(kick,60000);
+  // ก่อน 1 ม.ค. 2570 00:00 (เวลาไทย) แสดงแค่หน้ารอ · ทีมงานเปิดดูหน้าจริงได้ด้วย ?preview=1
+  if(preStart()&&!/[?&](preview|demo)=1/.test(location.search)){
+    root.classList.add('gated'); $('gate').hidden=false;
+    window._gate=()=>{const ms=START-Date.now(); if(ms<=0){location.reload();return;}
+      const h=ms<864e5; $('gatePre').textContent=L().pre; $('gateN').textContent=h?Math.ceil(ms/36e5):Math.ceil(ms/864e5); $('gateU').textContent=h?L().hrs:L().days;};
+    _gate(); setInterval(_gate,30000);
+    return;
+  }
   if(live) try{const c=JSON.parse(localStorage.getItem(BOARD_KEY)||'null'); if(c&&Array.isArray(c.board)) setBoard(c);}catch(_){}
   // ระหว่างโหลดข้อมูลใหม่ ให้ไอคอนรีเฟรชหมุน จะได้รู้ว่ากำลังอัปเดต
   $('refresh').classList.add('spin'); $('refresh').disabled=true;
