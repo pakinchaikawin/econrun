@@ -420,7 +420,6 @@ html.gated .wrap,html.gated .actions,html.gated .sub{display:none!important}
       <summary data-i18n="rwLegend">ของรางวัลมีอะไรบ้าง</summary>
       <ul>
         <li data-i18n="rl0"><span class="pill">ทุก 10 กม.</span>ชั่วโมงกิจกรรม 1 ชม. สูงสุด 8 ชม. (ถึง 80 กม.) เฉพาะนิสิต</li>
-        <li data-i18n="rl1"><span class="pill">35 กม.</span>ส่วนลดกางเกงสนคู่ 10%</li>
         <li data-i18n="rl2"><span class="pill">60 กม.</span>เสื้อวิ่ง Econ Run มูลค่า 300 บาท จำกัด 100 ตัว ใครกรอกฟอร์มก่อนได้ก่อน เสื้อหมดแล้วได้ส่วนลดเสื้อ 10% แทน</li>
         <li data-i18n="rl3"><span class="pill hot">Top 3</span>รางวัลอันดับ 1–3 แยกกัน ทั้งนิสิต และอาจารย์/บุคลากร</li>
         <li data-i18n="rl4"><span class="pill">เร็วๆ นี้</span>อาจมีของรางวัลเพิ่มเติม ติดตามประกาศ</li>
@@ -498,7 +497,7 @@ html.gated .wrap,html.gated .actions,html.gated .sub{display:none!important}
     gd0:'Registration', gd0v:'Open any time', gd1:'Distance counts', gd1v:'1 Jan – 28 Feb 2027', gateReg:'Register now', gateF:'Free · your RFE code arrives by email right away',
     howH:'How to join', st0:'<b>Register</b>Fill in the form any time and get your RFE code by email',
     st1:'<b>Run or walk</b>Anywhere you like, tracked with the app or watch you already use', st2:'<b>Submit</b>Attach a screenshot within 3 days. Once the team approves it, your distance goes on the board',
-    rwH:'Rewards', rt0:'<span>Every 10 km</span>1 activity hour, up to 8 (students)', rt1:'<span>35 km</span>10% off สนคู่ pants',
+    rwH:'Rewards', rt0:'<span>Every 10 km</span>1 activity hour, up to 8 (students)',
     rt2:'<span>60 km</span>Econ Run shirt worth 300 THB, first 100', rt3:'<span class="hot">Top 3</span>AMAZFIT band, SoundPEATS earbuds, JisuLife fan, separately for students and for faculty/staff',
     topH:'Top 3 prizes', topS:'Separately for students and for faculty/staff · decided by total distance at close on 28 Feb', tp1:'Smart health band', tp2:'Wireless earbuds', tp3:'Handheld fan',
     gateNote:'Rankings and “My distance” open on 1 Jan 2027 at 00:00 (Thai time)', regSoon:'Registration opens 21 Dec', regClosed:'Registration closed',
@@ -507,7 +506,6 @@ html.gated .wrap,html.gated .actions,html.gated .sub{display:none!important}
     lg0:'<span class="pill hot">Hot this week</span>Top 5 distance in the last 7 days in each group (5 students + 5 staff)',
     gAll:'Everyone',gS:'Students',gT:'Faculty/Staff',rwLegend:'What are the rewards?',
     rl0:'<span class="pill">Every 10 km</span>1 activity hour, up to 8 hours (80 km). Students only',
-    rl1:'<span class="pill">35 km</span>10% off สนคู่ pants',
     rl2:'<span class="pill">60 km</span>Econ Run running shirt (worth 300 THB), 100 only, first to fill in the form. After they run out: 10% off the shirt',
     rl3:'<span class="pill hot">Top 3</span>Prizes for places 1–3, separately for students and for faculty/staff',
     rl4:'<span class="pill">Coming</span>More rewards may be announced',
@@ -541,7 +539,7 @@ html.gated .wrap,html.gated .actions,html.gated .sub{display:none!important}
       pre:'อีก',days:'วัน',hrs:'ชม.',left:'เหลือ',liveH:'นับระยะถึง 28 ก.พ. 2570',liveS:'วิ่งวันสุดท้าย 28 ก.พ. · ส่งผลภายใน 3 วันหลังวิ่ง',emptyPre:'<b>ยังไม่เริ่มนับระยะ</b>ลงทะเบียนไว้ก่อน แล้วเริ่มวิ่งได้ตั้งแต่ 1 ม.ค. 2570 ชื่อจะขึ้นที่นี่เมื่อผลวิ่งผ่านการตรวจ',reg:'ลงทะเบียน',
       gName:{s:'นิสิต',t:'อาจารย์/บุคลากร'},gTag:'อ./บุคลากร',prizeH:g=>`รางวัล Top 3 · ${g}`,prizeS:'ตัดสินจากระยะเมื่อปิดรับ 28 ก.พ. · ระยะเท่ากัน ใครถึงก่อนได้อันดับดีกว่า',prizeAll:'รางวัล Top 3 แยกกันระหว่างนิสิต และอาจารย์/บุคลากร กดเลือกกลุ่มด้านบนเพื่อดู',
       hours:'ชั่วโมงกิจกรรม',hoursS:'1 ชม. ทุก 10 กม. สูงสุด 8 ชม. · ลงให้หลังจบโครงการ',every10:'ทุก 10',hrsOf:(a,b)=>`${a} / ${b} ชม.`,
-      pants:'ส่วนลดกางเกงสนคู่ 10%',pantsS:'วิธีใช้สิทธิ์จะแจ้งภายหลัง',shirt:'เสื้อวิ่ง Econ Run',shirtS:(a,b)=>`มูลค่า 300 บาท · เหลือ ${a} / ${b} ตัว`,shirtOut:'ส่วนลดเสื้อ 10%',shirtOutS:'เสื้อ 100 ตัวหมดแล้ว ได้ส่วนลดแทน',
+      shirt:'เสื้อวิ่ง Econ Run',shirtS:(a,b)=>`มูลค่า 300 บาท · เหลือ ${a} / ${b} ตัว`,shirtOut:'ส่วนลดเสื้อ 10%',shirtOutS:'เสื้อ 100 ตัวหมดแล้ว ได้ส่วนลดแทน',
       top3:g=>`รางวัล Top 3 (${g})`,top3S:r=>r?`ตอนนี้คุณอันดับ ${r} ของกลุ่ม · ตัดสิน 28 ก.พ.`:'ยังไม่มีอันดับ',inTop:'ติด Top 3',rankG:r=>`อันดับ ${r}`,
       gotIt:'ได้สิทธิ์แล้ว',claim:'รับเสื้อ',claimed:'ส่งฟอร์มแล้ว ✓',rankIn:g=>`อันดับ (${g})`,hoursStat:'ชม. กิจกรรม',
       shirtCall:'<b>คุณได้เสื้อวิ่ง Econ Run!</b> กรอกฟอร์มรับเสื้อเลย เสื้อมี 100 ตัว ใครกรอกก่อนได้ก่อน',claimBtn:'กรอกฟอร์มรับเสื้อ',
@@ -562,7 +560,7 @@ html.gated .wrap,html.gated .actions,html.gated .sub{display:none!important}
       pre:'in',days:'days',hrs:'hrs',left:'',liveH:'Counting until 28 Feb 2027',liveS:'Last running day 28 Feb · submit within 3 days of your run',emptyPre:'<b>The run hasn’t started yet</b>Register now and start running on 1 Jan 2027. Your name appears here once a run is approved',reg:'Register',
       gName:{s:'Students',t:'Faculty/Staff'},gTag:'Staff',prizeH:g=>`Top 3 prizes · ${g}`,prizeS:'Decided by distance at close on 28 Feb · ties go to whoever got there first',prizeAll:'Top 3 prizes are separate for students and for faculty/staff. Pick a group above to see them.',
       hours:'Activity hours',hoursS:'1 hr per 10 km, up to 8 hrs · credited after the event',every10:'Every 10',hrsOf:(a,b)=>`${a} / ${b} hrs`,
-      pants:'10% off สนคู่ pants',pantsS:'How to use it will be announced',shirt:'Econ Run running shirt',shirtS:(a,b)=>`Worth 300 THB · ${a} / ${b} left`,shirtOut:'10% off the shirt',shirtOutS:'All 100 shirts are gone, you get a discount instead',
+      shirt:'Econ Run running shirt',shirtS:(a,b)=>`Worth 300 THB · ${a} / ${b} left`,shirtOut:'10% off the shirt',shirtOutS:'All 100 shirts are gone, you get a discount instead',
       top3:g=>`Top 3 prizes (${g})`,top3S:r=>r?`You are #${r} in your group · decided 28 Feb`:'No rank yet',inTop:'In the Top 3',rankG:r=>`#${r}`,
       gotIt:'Unlocked',claim:'Claim',claimed:'Form sent ✓',rankIn:g=>`Rank (${g})`,hoursStat:'Activity hrs',
       shirtCall:'<b>You earned the Econ Run shirt!</b> Fill in the claim form now. 100 shirts only, first come first served',claimBtn:'Fill in the claim form',
@@ -603,7 +601,6 @@ html.gated .wrap,html.gated .actions,html.gated .sub{display:none!important}
         return {found:true,code:c,name:p.name,km:p.km,badges:p.badges,rank:p.rank,group:p.group,groupRank:same.indexOf(p)+1,of:people.length,
           hours:p.group==='s'?Math.min(8,Math.floor(p.km/10)):null,
           shirt:{km:60,stock:100,left:/[?&]out=1/.test(location.search)?0:37,claimed:false},
-          pants:{km:35},
           runs:[{date:'2026-10-14',km:5.2,min:33,status:'wait',reason:''},{date:'2026-10-12',km:10,min:24,status:'no',reason:'ภาพเป็นกิจกรรมปั่นจักรยาน'},{date:'2026-10-10',km:8.4,min:52,status:'ok',reason:''},{date:'2026-10-07',km:6,min:39,status:'ok',reason:''}]};}
     };
   })();
@@ -776,19 +773,19 @@ html.gated .wrap,html.gated .actions,html.gated .sub{display:none!important}
   const forget=()=>{try{localStorage.removeItem(ME_KEY);}catch(_){} };
   let lastMe=null, lastData=null; // ผลล่าสุดที่เปิดดูอยู่ (ใช้ตอนรีเฟรช / สลับภาษา)
   // เส้นระดับ 10/30/60/100 กม. (ตำแหน่งตามระยะจริง)
-  // เส้น 0–80 กม.: จุดเล็กทุก 10 กม. (ชั่วโมงกิจกรรม) จุดใหญ่ที่ 35 และ 60 (รางวัล)
+  // เส้น 0–80 กม.: จุดเล็กทุก 10 กม. (ชั่วโมงกิจกรรม) จุดใหญ่ที่ 60 (รางวัล)
   const MAXKM=80;
   const track=m=>{const pct=Math.min(100,m.km/MAXKM*100);
-    const stops=[10,20,30,35,40,50,60,70,80];
-    return `<div class="track" role="img" aria-label="${L().of(fmt(m.km),MAXKM)}"><div class="ln"><i style="width:${pct.toFixed(1)}%"></i>${stops.map(k=>{const big=k===35||k===60||k===80;
+    const stops=[10,20,30,40,50,60,70,80];
+    return `<div class="track" role="img" aria-label="${L().of(fmt(m.km),MAXKM)}"><div class="ln"><i style="width:${pct.toFixed(1)}%"></i>${stops.map(k=>{const big=k===60||k===80;
       return `<span class="st ${m.km>=k?'on':''} ${big?'':'sm'}" style="left:${(k/MAXKM*100).toFixed(1)}%">${big?`<span>${k}${k===80?' '+L().kmS:''}</span>`:''}</span>`;}).join('')}</div></div>`;};
   function renderMe(m,noAnim){
     lastData=m;
     const l=L();
     const stu=m.group==='s', gn=l.gName[m.group]||'';
-    const sh=m.shirt, shOut=sh.left<=0, shGot=m.km>=sh.km, pGot=m.km>=m.pants.km;
-    // รางวัลถัดไป: ชั่วโมงกิจกรรมถัดไป (นิสิต) หรือ 35 / 60 กม.
-    const goals=[...(stu?[10,20,30,40,50,60,70,80].map(k=>({k,hr:k/10})):[]),{k:35,n:l.pants},{k:60,n:shOut?l.shirtOut:l.shirt}].filter(g=>g.k>m.km).sort((a,b)=>a.k-b.k||(a.hr?1:-1));
+    const sh=m.shirt, shOut=sh.left<=0, shGot=m.km>=sh.km;
+    // รางวัลถัดไป: ชั่วโมงกิจกรรมถัดไป (นิสิต) หรือ 60 กม.
+    const goals=[...(stu?[10,20,30,40,50,60,70,80].map(k=>({k,hr:k/10})):[]),{k:60,n:shOut?l.shirtOut:l.shirt}].filter(g=>g.k>m.km).sort((a,b)=>a.k-b.k||(a.hr?1:-1));
     const nx=goals[0];
     const nextTxt=!nx?l.allDone2:nx.hr?l.nextHr(fmt(nx.k-m.km),nx.hr):l.nextR(fmt(nx.k-m.km),nx.n);
     const frac=Math.max(0,Math.min(1,m.km/MAXKM));
@@ -825,9 +822,6 @@ html.gated .wrap,html.gated .actions,html.gated .sub{display:none!important}
           ${stu?`<li class="rw"><span class="k">${l.every10}<small> ${l.kmS}</small></span>
             <span class="t">${l.hours}<span>${l.hoursS}</span><span class="hrs">${[1,2,3,4,5,6,7,8].map(i=>`<i class="${i<=m.hours?'on':''}"></i>`).join('')}</span></span>
             <span class="state ${m.hours?'got':''}">${l.hrsOf(m.hours,8)}</span></li>`:''}
-          <li class="rw${pGot?' ready':''}"><span class="k">35<small> ${l.kmS}</small></span>
-            <span class="t">${l.pants}<span>${l.pantsS}</span></span>
-            ${pGot?`<span class="state got">${l.gotIt}</span>`:`<span class="state">${l.more(fmt(35-m.km))}</span>`}</li>
           <li class="rw${canClaim?' ready':''}"><span class="k">60<small> ${l.kmS}</small></span>
             <span class="t">${shOut?l.shirtOut:l.shirt}<span>${shOut?l.shirtOutS:l.shirtS(sh.left,sh.stock)}</span></span>
             ${sh.claimed?`<span class="state got">${l.claimed}</span>`:canClaim?`<a class="claim" href="${SHIRT_FORM}" target="_blank" rel="noopener">${l.claim}</a>`:shGot?`<span class="state got">${l.gotIt}</span>`:`<span class="state">${l.more(fmt(60-m.km))}</span>`}</li>
